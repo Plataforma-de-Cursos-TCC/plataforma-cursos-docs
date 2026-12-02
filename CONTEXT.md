@@ -3,8 +3,8 @@ id: contexto
 titulo: "Contexto do projeto: leia antes de qualquer tarefa"
 tipo: contexto
 status: vigente
-atualizado: 2026-11-24
-relacionados: [mapa-pesquisa, adr-indice, adr-0001, adr-0002, adr-0003, adr-0004, adr-0005, adr-0006, adr-0007, adr-0008, adr-0009, adr-0010, adr-0012, adr-0013, adr-0014, adr-0015, adr-0016, adr-0017, adr-0018, adr-0019]
+atualizado: 2026-12-02
+relacionados: [mapa-pesquisa, adr-indice, adr-0001, adr-0002, adr-0003, adr-0004, adr-0005, adr-0006, adr-0007, adr-0008, adr-0009, adr-0010, adr-0012, adr-0013, adr-0014, adr-0015, adr-0016, adr-0017, adr-0018, adr-0019, adr-0020]
 ---
 # Contexto do projeto
 
@@ -65,6 +65,7 @@ Decisão: [ADR-0005](docs/adr/0005-tutor-de-ia-como-ator-sistemico.md).
 | D17 | **Core em PostgreSQL 16**: mesma instância do `ai-service`, databases `core` e `ai` separados; substitui o MySQL da ADR-0007 | [0017](docs/adr/0017-core-em-postgresql.md) |
 | D18 | **Core como monólito modular**: módulos Auth, Authoring, Learning, Admin e Analytics em arquitetura modular única; apenas três serviços no sistema | [0018](docs/adr/0018-core-como-monolito-modular.md) |
 | D19 | **Upload pela API**: arquivo vai à API, o `media-service` grava no R2 privado, o banco guarda a chave e a leitura é por URL assinada; substitui o item 3 da ADR-0010 | [0019](docs/adr/0019-upload-pela-api.md) |
+| D20 | **Design system Institucional Confiável** mantido (teal, Source Serif 4 + Inter), tokens fechados nos temas claro e escuro, WCAG 2.2 AA e Figma como fonte das telas | [0020](docs/adr/0020-design-system-institucional-confiavel.md) |
 
 ## 5. Áreas
 
@@ -93,7 +94,7 @@ O responsável por cada área está no [README](README.md). Os itens 1 a 5, 9 e 
 - **Plano e critérios do RA1:** [entregas/ra1-tarefas.md](entregas/ra1-tarefas.md), [entregas/ra1-criterios-de-aceite.md](entregas/ra1-criterios-de-aceite.md)
 - **Plano e critérios do RA2:** [entregas/ra2-tarefas.md](entregas/ra2-tarefas.md), [entregas/ra2-criterios-de-aceite.md](entregas/ra2-criterios-de-aceite.md), [análise do professor](entregas/ra2-analise-do-professor.md)
 - **Rubricas:** [RA1](entregas/ra1-rubrica-canvas.md), [RA2](entregas/ra2-rubrica-canvas.md), [TCC 1: sprints](entregas/rubricas-tcc-1.md), [TCC 2: implementação](entregas/rubricas-tcc-2.md)
-- **Documentos de projeto:** [docs/prd.md](docs/prd.md), [docs/sdd.md](docs/sdd.md), [docs/tdd.md](docs/tdd.md), [docs/ssd/](docs/ssd/README.md), [docs/testes/](docs/testes/estrategia.md), [docs/design-system.md](docs/design-system.md)
+- **Documentos de projeto:** [docs/prd.md](docs/prd.md), [docs/sdd.md](docs/sdd.md), [docs/tdd.md](docs/tdd.md), [docs/ssd/](docs/ssd/README.md), [docs/testes/](docs/testes/estrategia.md), [docs/design-system.md](docs/design-system.md), [docs/telas.md](docs/telas.md)
 - **Grafo** (quando existir): `graphify-out/GRAPH_REPORT.md` e `graphify-out/graph.html`. Use para achar o que ler; decida pelos arquivos.
 
 ## 8. O que ler para cada item

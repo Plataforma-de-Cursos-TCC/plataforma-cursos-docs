@@ -2,12 +2,14 @@
 id: design-system
 titulo: "Design system"
 tipo: documento-projeto
-status: rascunho
-atualizado: 2026-10-08
+status: vigente (tokens fechados pela ADR-0020; valores do protótipo ainda a migrar para variáveis do Figma)
+atualizado: 2026-12-02
 ---
 # Design system
 
 Este documento descreve o visual da Plataforma de Cursos a partir dos 16 protótipos do item 10 (8 telas em baixa e 8 em alta fidelidade). Os valores de cor, tamanho e espaçamento foram **estimados do protótipo**: medidos por amostragem de pixels nas imagens, sem acesso ao arquivo de origem. Onde o protótipo não define nada, o texto traz uma proposta, marcada no código-fonte por comentário `proposta`.
+
+A direção visual foi confirmada pela [ADR-0020](adr/0020-design-system-institucional-confiavel.md) depois de comparada com duas alternativas ([pesquisa](pesquisas/design-referencias.md)). A seção 8 traz o que a decisão fecha e vale por cima das propostas das seções 1 a 6.
 
 Fato extraído do cabeçalho do protótipo de alta fidelidade: o design system se chama "Institucional Confiável", usa Source Serif 4 e Inter e é baseado em shadcn/ui. [Fato]
 
@@ -208,8 +210,52 @@ Imagens em [especificacao/10-especificacoes-de-caso-de-uso/prototipos/](../espec
 
 Os protótipos de alta fidelidade cobrem os fluxos dos casos de uso do item 10 (24 telas em `especificacao/10-especificacoes-de-caso-de-uso/prototipos/html/`). Os componentes deste documento seguem os mesmos tokens.
 
+## 8. Decisões da ADR-0020
+
+Valem por cima de qualquer `proposta` das seções anteriores. Pares calculados pela fórmula de luminância da WCAG; mínimo de 4,5:1 para texto e 3:1 para componente.
+
+### 8.1 Tokens que faltavam
+
+| Token | Claro | Escuro | Contraste |
+|---|---|---|---|
+| `warning` / `warning-bg` | `#8A5A00` / `#FFF4D6` | `#E3B341` / `#332B17` | 5,41:1 claro; 7,20:1 escuro (8,73:1 sobre `surface`) |
+| `info` / `info-bg` | `#1F5FA8` / `#E4EEFA` | `#7DB3EE` / `#1B2A3D` | 5,49:1 claro; 6,61:1 escuro (7,73:1 sobre `surface`) |
+| `ai` (Tutor de IA) | `accent` `#5B4FB5` | `accent` `#A59CDD` | igual ao `accent` |
+
+### 8.2 Correções do escuro (seção 1.3)
+
+- `text-placeholder` `#8F9496`: 6,03:1 sobre `bg`.
+- `border` de campo `#6B7274`: 3,47:1 sobre `surface`.
+- `primary` do escuro `#52A19B` e do claro `#0F6E6A` já passam; cada tema usa a sua.
+
+### 8.3 Estados
+
+- **Foco:** anel de 2 px em `primary`, deslocamento de 2 px, contraste mínimo de 3:1 com o fundo.
+- **Desabilitado:** 50% de opacidade e cursor bloqueado; nunca o único sinal de estado.
+- **Erro de campo:** contorno `danger` e mensagem em texto abaixo do campo, ligada por `aria-describedby` e `aria-invalid`.
+- **Alvo de toque:** 44 por 44 px no mínimo.
+
+### 8.4 Escala para implementação
+
+Corpo 16 px, rótulo 14 px, título de seção 20 px, título de página 28 px, KPI 32 px, altura de linha 1,5. Raio de 8 px em campos e botões, 12 px em cartões, pílula em etiquetas. Fontes via `next/font`. Os tamanhos de 9 a 13 px do protótipo ficam como estimativa de imagem reduzida e não entram no código.
+
+### 8.5 Feedback
+
+| Componente | Quando usar |
+|---|---|
+| Toast | confirmar ação não bloqueante do usuário, texto curto, sem erro que exija ação |
+| Alerta e banner | aviso ou erro persistente com passo de recuperação |
+| Mensagem no campo | validação; nunca por toast |
+| Modal de confirmação | ação destrutiva (excluir, bloquear) e configuração; foco preso e fecha com Esc |
+
+Cada um existe em `info`, `success`, `warning` e `danger` e leva ícone e texto além da cor.
+
+### 8.6 Fonte das telas
+
+O Figma é a fonte dos tokens (variáveis nos modos Claro e Escuro) e das telas. As imagens do item 10 serão exportadas dele depois de finalizado; os HTML da seção 7 serão descartados nessa troca. O inventário e o status de cada tela ficam em [telas.md](telas.md).
+
 ## Pendências para o grupo
 
 - A tela 2 e a tela 5 mostram **preço** do curso ("R$ 249,90", "Preço (R$)"), e o CONTEXT.md manda não assumir pagamento. Decidir se preço é só informativo.
-- As correções de contraste da seção 1.3 (escuro) precisam de aprovação antes de virar token de código. Até a aprovação, o contraste do tema escuro e o token `--warning` (`#E3B341` sobre `#332B17`) são provisórios. O tema claro da seção 1.2 já está nos protótipos.
-- O arquivo de origem do protótipo (Figma ou equivalente) não está no repositório; os hex deste documento são amostras de imagem JPEG.
+- As correções de contraste do escuro e o token `warning` foram aprovados na ADR-0020 (seção 8).
+- O arquivo de origem passa a ser o Figma (seção 8.6); os hex das seções 1.1 a 1.3 continuam amostras de JPEG até a migração para variáveis.

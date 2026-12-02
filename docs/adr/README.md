@@ -4,7 +4,7 @@ titulo: "Decisões do projeto (ADRs)"
 tipo: decisao-indice
 status: vigente
 atualizado: 2026-11-20
-relacionados: [adr-0001, adr-0002, adr-0003, adr-0004, adr-0005, adr-0006, adr-0007, adr-0008, adr-0009, adr-0010, adr-0011, adr-0012, adr-0013, adr-0014, adr-0015, adr-0016, adr-0017, adr-0018, adr-0019]
+relacionados: [adr-0001, adr-0002, adr-0003, adr-0004, adr-0005, adr-0006, adr-0007, adr-0008, adr-0009, adr-0010, adr-0011, adr-0012, adr-0013, adr-0014, adr-0015, adr-0016, adr-0017, adr-0018, adr-0019, adr-0020]
 ---
 # Decisões do projeto (ADRs)
 
@@ -31,6 +31,7 @@ relacionados: [adr-0001, adr-0002, adr-0003, adr-0004, adr-0005, adr-0006, adr-0
 | [0017](0017-core-em-postgresql.md) | D17 | Core em PostgreSQL 16, mesma instância do `ai-service`, databases `core` e `ai` separados; substitui o MySQL da ADR-0007 | 5, 11, 12 |
 | [0018](0018-core-como-monolito-modular.md) | D18 | Core como monólito modular (Auth, Authoring, Learning, Admin e Analytics); só três serviços | 11, 13 |
 | [0019](0019-upload-pela-api.md) | D19 | Upload de arquivos pela API, chave no banco e leitura por URL assinada; substitui o item 3 da ADR-0010 | 8, 10, 12, 13, 14 |
+| [0020](0020-design-system-institucional-confiavel.md) | D20 | Design system Institucional Confiável mantido, tokens fechados (claro e escuro, WCAG 2.2 AA) e Figma como fonte das telas | 10 |
 
 ---
 
