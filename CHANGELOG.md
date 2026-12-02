@@ -15,6 +15,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Adicionado
 
+- Pesquisa dos recursos do Figma (`docs/pesquisas/figma-recursos.md`) e skill `figma-senior`, com cinco testes no arquivo scratch, para gerar as telas por script sem tentativa e erro; fecha a pré-fase do redesenho no Figma (#PR).
 - Pesquisa de referências de design e ADR-0020 (D20), que mantém o design system Institucional Confiável, fecha os tokens `warning`, `info` e `ai`, as correções de contraste do escuro e as regras de estado e feedback, e define o Figma como fonte das telas, porque o sistema vinha de valores estimados de JPEG (#192).
 - Inventário de telas em `docs/telas.md` (#192).
 
