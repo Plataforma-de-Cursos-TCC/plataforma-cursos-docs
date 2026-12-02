@@ -13,6 +13,11 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ## [Não lançado]
 
+### Adicionado
+
+- Pesquisa de referências de design e ADR-0020 (D20), que mantém o design system Institucional Confiável, fecha os tokens `warning`, `info` e `ai`, as correções de contraste do escuro e as regras de estado e feedback, e define o Figma como fonte das telas, porque o sistema vinha de valores estimados de JPEG (#192).
+- Inventário de telas em `docs/telas.md` (#192).
+
 ## [2.0.7] - 2026-11-26
 
 ### Alterado
