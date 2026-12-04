@@ -153,8 +153,14 @@ O protótipo traz uma página do curso, não uma grade de cartões de catálogo.
 Tela 3. Área de vídeo 16:9 em `#151A1D` com triângulo de reproduzir ao centro; abaixo, título da aula ("2. Entrevistas de descoberta") e trilha ("Módulo 1 · Fundamentos de Pesquisa com Usuários"). Controles, barra de progresso, legenda e transcrição não aparecem. <!-- proposta: barra de controle com reproduzir/pausar, tempo, velocidade, legenda e tela cheia, operável por teclado; transcrição em painel recolhível -->
 
 ### Chat do Tutor de IA
-Tela 3, coluna à direita do vídeo. Cabeçalho com ícone de balão e "Tutor de IA". Pergunta do Aluno em bolha `accent-bg`, alinhada à esquerda; resposta em bolha `surface-raised`, com carimbo de origem em `accent` ("Aula 2 · 04:12", aula e momento do vídeo, conforme o UC001). Campo "Pergunte sobre esta aula..." e botão de envio na base. A resposta cita a origem no conteúdo da aula, que é o diferencial do produto (CONTEXT.md, seção 1). [Fato]
+Tela 3. Cabeçalho com avatar de sparkle, "Tutor de IA" e "Online agora". Pergunta do Aluno em bolha `accent-bg`, alinhada à esquerda; resposta em bolha `surface-raised`, com carimbo de origem em `accent` ("Aula 2 · 04:12", aula e momento do vídeo, conforme o UC001). Campo "Pergunte sobre esta aula..." e botão de envio na base. A resposta cita a origem no conteúdo da aula, que é o diferencial do produto (CONTEXT.md, seção 1). [Fato]
 
+Estados do componente `Chat do Tutor v2` (decisão do G10, substitui o painel lateral, o cartão embutido e o chat à esquerda):
+- **fechado**: botão pílula "Tutor de IA" com sparkle, canto inferior direito; é o estado ao abrir a aula.
+- **convite**: depois de um tempo estudando, balão "Precisa de ajuda com esta aula? Pergunte ao Tutor de IA." e botão circular com sparkle.
+- **aberto**: janela 360x520 no canto inferior direito, com expandir e X (desktop, laptop e tablet).
+- **expandido**: painel lateral direito sobreposto à tela (480 no desktop e no laptop, 420 no tablet).
+- **telefone**: abre direto como chat em tela cheia (390x844); não há modo janela.
 ### Quiz
 Telas 4 (responder) e 6 (cadastrar).
 - Resposta: cartão com título em serifa, barra de progresso fina em `primary`, enunciado numerado, opções como linhas de contorno com botão de rádio; a marcada ganha contorno `primary` e fundo levemente esverdeado; "Enviar respostas" em largura total.
@@ -243,16 +249,93 @@ Corpo 16 px, rótulo 14 px, título de seção 20 px, título de página 28 px, 
 
 | Componente | Quando usar |
 |---|---|
-| Toast | confirmar ação não bloqueante do usuário, texto curto, sem erro que exija ação |
-| Alerta e banner | aviso ou erro persistente com passo de recuperação |
-| Mensagem no campo | validação; nunca por toast |
-| Modal de confirmação | ação destrutiva (excluir, bloquear) e configuração; foco preso e fecha com Esc |
+| Toast | resultado de uma ação concluída (salvo, publicado, criado, bloqueado, excluído, matrícula realizada); texto curto; canto superior direito, abaixo do cabeçalho, em todos os dispositivos (largura 360; telefone 358, a 16 px da borda); fecha sozinho |
+| Alerta e banner | informação permanente do estado da página (quiz já respondido, aula prévia, conteúdo em preparo) ou erro dentro do cartão de acesso (login) |
+| Mensagem no campo | validação; nunca por toast nem por banner no topo |
+| Modal pequeno (estilo Swal, 440) | bloqueio, falha que exige decisão, "não é possível" e confirmação destrutiva; centralizado na horizontal e na vertical sobre scrim que cobre o quadro inteiro; fecha pelo X no canto superior direito (não há botão "Fechar"); com dois botões que não são fechar, lado a lado em desktop, laptop e tablet e empilhados no telefone (ação positiva em cima, negativa embaixo, largura total, texto centralizado); no telefone 358; foco preso e fecha com Esc |
+| Modal grande (720) | formulário ou resumo (novo quiz, nova aula, resumo do pagamento, recorte de capa) |
 
-Cada um existe em `info`, `success`, `warning` e `danger` e leva ícone e texto além da cor.
+Cada um existe em `info`, `success`, `warning` e `danger` e leva ícone e texto além da cor. Nunca há rotação nem espelhamento de modal.
+
+Telefone: linhas de tabela viram cartão (raio 12), com o status numa aba encaixada no canto superior direito (fundo da página, curva côncava) e botões 50/50 (um botão só ocupa 100%); o chip Prévia da linha de aula usa a mesma aba, e o cartão de usuário a usa também em tablet. Botões de ação de formulário (Publicar, Salvar rascunho) ficam empilhados e centralizados. Botões de avanço ficam à direita; o vídeo da aula é sempre 16:9, com tela cheia horizontal no telefone.
 
 ### 8.6 Fonte das telas
 
 O Figma é a fonte dos tokens (variáveis nos modos Claro e Escuro) e das telas. As imagens do item 10 serão exportadas dele depois de finalizado; os HTML da seção 7 serão descartados nessa troca. O inventário e o status de cada tela ficam em [telas.md](telas.md).
+
+### 8.7 Ícones
+
+Biblioteca Phosphor, a mesma do código (`@phosphor-icons/react`). Peso `regular` por padrão; `fill` para estado ativo e de status (sucesso, aviso, erro, informação, concluído, tocando). Tamanho 16 px em botões e linhas, 20 px no chat e nos cabeçalhos, 24 px na biblioteca e nos modais; cor sempre por token (`text`, `on-primary`, `danger`), nunca fixa. No Figma há 57 ícones na página `Ícones`, em conjuntos `Ícone · <nome>` com a variante `Peso=regular|fill`, e todo componente com ícone expõe a propriedade `Ícone` (troca de instância), por exemplo no `Botão`. A logo do cabeçalho não é ícone da biblioteca. [Fato]
+
+### 8.8 Movimento
+
+O movimento é feedback, não decoração: confirma a ação, mostra de onde algo veio e para onde foi. Vale para o Figma (protótipo e vídeos) e para o código. [Inferência]
+
+**Duração e curva**
+
+| Uso | Duração | Curva |
+|---|---|---|
+| Foco, hover, alternância de estado (botão, campo, rádio) | 150 ms | `ease-out` |
+| Ícone que muda (seta do menu girando, olho da senha), cartão que entra, menu e lista de opções | 200 ms | `ease-out` |
+| Modal, drawer, toast entrando, troca de página | 300 ms | `ease-out` (saída em 150 ms, `ease-in`) |
+| Spinner | 1 s por volta, em loop | linear |
+
+Regras: nada acima de 300 ms em ação do usuário; nada que bloqueie a interação enquanto anima; entra desacelerando e sai mais rápido do que entrou. Modal: fundo escurecido com opacidade de 0 a 1 e caixa com opacidade e escala de 0,95 a 1. Toast: entra deslizando pela direita, fica 5 s e sai (a leitura do texto não pode depender do tempo; ver 8.5). Troca de página: dissolver em 200 ms, sem deslizar a tela inteira. [Inferência]
+
+**`prefers-reduced-motion`**: com a preferência ativa, remover deslocamento, escala e rotação decorativa e manter só mudança de opacidade de até 150 ms ou troca instantânea; o spinner vira texto "Carregando" com o ícone parado. O Figma não simula a preferência, então a regra vale na implementação.
+
+**Como passar ao código**
+
+- Transição simples de estado (foco, hover, cor): CSS, com a duração e a curva da tabela.
+- Entrada e saída de modal, toast, drawer e lista: Framer Motion (`motion`), no estilo que o próprio Figma gera. O `get_motion_context` do Figma devolve o trecho por nó, por exemplo para o spinner: `animate={{ rotate: [0, 360] }} transition={{ duration: 1, ease: "linear", repeat: Infinity }}`.
+- Preferência do sistema: `<MotionConfig reducedMotion="user">` na raiz e `@media (prefers-reduced-motion: reduce)` no CSS puro.
+- Não animar `width`, `height` ou `top` quando `transform` e `opacity` resolvem.
+
+**O que o Figma faz** (testado em 2026-12-02 e 2026-12-03; detalhes em `.claude/skills/figma-senior/referencias/prototipo.md`)
+
+- Animação por keyframes nos componentes (rotação, opacidade, translação, escala, cor, raio, espaçamento), com linha do tempo repetida; a instância herda a animação do componente e não se anima subcamada de instância.
+- Protótipo: transições `DISSOLVE`, `MOVE_IN`, `PUSH`, `SLIDE_IN` (só em navegação) e `SMART_ANIMATE` entre estados com camadas de mesmo nome; toast fecha com `AFTER_TIMEOUT` e `CLOSE`.
+- Limites: o PNG exportado é estático e o screenshot mostra só o repouso; o campo de texto não digita; o "check" desenhado do modal de sucesso vira sequência de estados.
+
+**Animação aplicada na biblioteca** (6C, 2026-12-04; a animação vive no componente e as instâncias herdam)
+
+| Componente | Movimento |
+|---|---|
+| Botão `carregando` (3 tipos) | ícone gira 360° em 1 s, linear, em loop |
+| Esqueleto `texto` e `cartao` | opacidade 1, 0,45 e 1 em 1,5 s |
+| Botão do Tutor e Chat `fechado` | ícone pulsa de 1 a 1,18 em 2 s |
+| Toast (4 níveis) | ícone cresce de 0,5 a 1; texto entra 12 px da direita; fechar aparece por último, 0,6 s |
+| Alerta, Banner, Modal, Estado vazio, Resultado do quiz, Bloqueio, Aviso de vídeo, Matrícula libera, Bolha | filhos entram em cascata (50 ms entre eles), 8 px para cima, opacidade 0 a 1, 300 ms; o disco do Modal cresce de 0,6 a 1 |
+| Barra de progresso | preenchimento cresce em 0,8 s |
+| Bolha `tutor-digitando` | três pontos pulsam em 1,2 s, defasados de 0,2 s |
+| Chat do Tutor `convite` | botão entra com `BOUNCY`, balão sobe 8 px |
+| Chat do Tutor `aberto` e `expandido` | cabeçalho, mensagens e barra de envio em cascata; cada bolha entra 0,2 s depois da anterior |
+| Interruptor, Checkbox, Rádio | clique troca de variante com `SMART_ANIMATE` de 200 ms |
+
+Limite: variante que é o próprio componente (Esqueleto `linha`) não aceita keyframe pela API (`Cannot write animations to product components`).
+
+**Vídeos de evidência**: ao final do redesenho, o fluxo de cada área é exportado em MP4 (`export_video`) e guardado fora do Figma, porque a URL do Figma expira em até 7 dias; o endereço fixo entra nas referências do documento e, em alguns casos de uso, no início da especificação para mostrar como a interação funciona. [Inferência]
+
+### 8.9 Biblioteca no Figma
+
+Componentes consolidados na página `Componentes`, em quatro grupos (base, conteúdo, aprendizagem, dados e navegação). Pontos que o código deve espelhar:
+
+- `Cabeçalho` tem a variante `Ativo` (Catálogo, Meus cursos, Dashboard, Usuários), e o link "Novo curso" do Instrutor.
+- `Modal` aceita um item de formulário trocável (`Item do formulário`) e existe em 4 níveis e 2 conteúdos (texto, formulário).
+- `Linha de aula` tem `Mostrar prévia`, que exibe a etiqueta "Prévia".
+- Tabelas de gestão usam colunas proporcionais (preenchem a largura em vez de largura fixa), para o e-mail não quebrar.
+- Sombras só pelos estilos `elevacao/1`, `elevacao/2` e `elevacao/3` (cartão, alerta e lista, modal); não há desfoque de fundo. O anel de foco é um retângulo de contorno (`anel-foco`), não uma sombra.
+- `Modal` tem o eixo `Tamanho` (pequeno 440, grande 720) e `Campo` aceita ícone à esquerda (`Mostrar icone esquerdo` e `Icone esquerdo`, por troca de instância) e prefixo (`Mostrar prefixo`, "R$"); o recorte de imagem tem `Formato` (avatar, capa 16:9).
+- `Linha de gestão` tem `Layout` (linha, cartão) e propriedades `Descrição`, `Status` e `Chip`; no cartão o status vai na borda superior direita e Editar e Excluir ficam 50/50. `Cabeçalho de gestão` usa as mesmas larguras da linha.
+- Componentes novos: `Carrossel de KPI` (telefone, bolinhas de página), barras de filtro de tablet e de telefone, `Paginação` de telefone, `Chat do Tutor` v2 (estados fechado, convite, aberto e expandido; no telefone só abre como chat em tela cheia; o `Painel do Tutor` e o chat antigo foram eliminados), `Aba de status`, rótulo "Ordem: N" nos cartões de gestão, Swal com altura pelo conteúdo (sem botão, padding inferior menor), `Barra de ações do quiz` e `Matrícula libera` (duas colunas e empilhado). O cartão de curso horizontal foi descartado (telefone usa o vertical).
+- `Modal` tem o botão X (`Mostrar fechar X`) e a variante `Tamanho=telefone` (358, botões empilhados); `Modal de recorte` tem variante de telefone; `Linha de usuário` tem `Estado` (ativo, bloqueado: botão Desbloquear e etiqueta `danger`); `Etiqueta` nunca preenche a largura (hug); `Botão` centraliza o texto; `Player de aula` mantém 16:9 e tem tela cheia nos quatro dispositivos.
+- `Player de aula` tem o estado `tela-cheia` (paisagem, controles sobrepostos); `Linha de aula` tem `Layout` (linha, cartão).
+- Alertas de estado dentro do `Chat do Tutor v2` (`Alerta info`, `Alerta warning`, `Alerta danger`, booleanos) substituem a bolha de erro; quando o convite passa de 8 s sem interação a pílula do Tutor vira só o ícone.
+- No cartão de avaliações do UC010 (telefone), a nota média é um chip `accent` com o ícone Phosphor `star` (peso fill, propriedade `Mostrar estrela` da `Etiqueta`) e "4,6 · 12 avaliações" na mesma linha do título, sem aba de status (decisão do Lucas no G11).
+- `Etiqueta` ganhou `Tipo=ai` (variáveis `cor/ai` e `cor/ai-bg`): usada no perfil Administrador; Aluno é `neutra` e Instrutor `info`.
+- `Player de aula` em `tela-cheia`: controles em `cor/video-fg` (claro nos dois temas, nova variável), `area-video` sem proporção travada e 16:9 nos demais estados; o quadro UC009-FB-1c não tem cabeçalho.
+- `Modal` tem as propriedades de texto `Título (telefone)` e `Texto (telefone)`, ligadas só às variantes `Tamanho=telefone`; nos cartões (`Linha de usuário`, `Linha de gestão`) a `Aba de status` e as etiquetas dela são instâncias expostas, então o texto do chip aparece como `Rótulo` na instância.
+- O Swal "Notas preservadas" (UC004-A1-1) tem botão "Ver quiz", que leva ao quiz (`NAVIGATE`, `DISSOLVE` 0,2 s).
 
 ## Pendências para o grupo
 

@@ -12,3 +12,6 @@ graphify-out/.graphify_root
 # Documento gerado por scripts/build_doc.py
 build/
 __pycache__/
+
+# Prints dos gates do Figma: evidencia local, nao versionar
+docs/figma/evidencias/

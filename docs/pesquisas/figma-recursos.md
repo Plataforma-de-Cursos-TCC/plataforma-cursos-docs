@@ -77,6 +77,8 @@ Base para desenhar todas as telas (132 estados x 4 dispositivos, claro e escuro)
 - [Fato] Não há digitação real em campo de texto no protótipo. Contorno: variantes de campo (vazio, preenchido, erro) trocadas por `CHANGE_TO` ou por variável.
 - [Fato] `node.reactions` é somente leitura; usar `await node.setReactionsAsync([...])`. Variáveis de protótipo, condicionais e várias ações por gatilho exigem plano pago.
 
+- [Fato, teste 2026-12-03] Além do protótipo, o Figma tem animação nativa por keyframes: `node.applyManualKeyframeTrack` (rotação, opacidade, translação, escala, cor, raio, espaçamento, com easing `EASE_OUT`, `LINEAR`, `GENTLE`, `CUSTOM_CUBIC_BEZIER`, `CUSTOM_SPRING`, `HOLD`) e linha do tempo que repete por padrão. A instância herda a animação do componente; escrever keyframe em subcamada de instância falha. Keyframes e `SMART_ANIMATE` coexistem no mesmo nó (resultado visual só no modo apresentação). `get_motion_context` devolve código motion.dev por nó e `export_video` exporta MP4 (URL expira em até 7 dias). PNG e screenshot mostram só o repouso. Isso corrige a versão anterior desta pesquisa, que dava "sem keyframes".
+
 ## 8. Exportação
 
 - [Fato] `GET /v1/images/:key?ids=1:2,1:3&format=png&scale=2`: formatos png, jpg, svg, pdf; escala de 0,01 a 4; máximo de 32 megapixels por imagem; URLs expiram em 30 dias (baixar logo). Lotes de 10 a 20 ids com tratamento de 429; timeouts com muitos quadros grandes.
@@ -104,6 +106,7 @@ Base para desenhar todas as telas (132 estados x 4 dispositivos, claro e escuro)
 | S2 `SET_VARIABLE`, `CONDITIONAL`, `NAVIGATE`, `OVERLAY`, `flowStartingPoints` | passou; posição do overlay somente leitura |
 | S3 conjunto de variantes com propriedades TEXT, BOOLEAN e INSTANCE_SWAP; wrap; mínimo e máximo; 50 quadros | passou |
 | S4 limite de páginas e de modos | 8 páginas e 6 modos sem erro |
+| S5 keyframes (rotação, opacidade, escala, translação, cor), keyframes em componente e instância, keyframes com `SMART_ANIMATE`, `get_motion_context`, `export_video` | passou; subcamada de instância não aceita keyframe; `createSlot` não existe |
 
 ## Ligações
 

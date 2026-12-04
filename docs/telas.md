@@ -3,7 +3,7 @@ id: telas
 titulo: "Inventário e status das telas"
 tipo: documento-projeto
 status: vigente
-atualizado: 2026-12-02
+atualizado: 2026-12-04
 relacionados: [design-system, adr-0020]
 ---
 # Inventário e status das telas
@@ -20,6 +20,17 @@ Estados possíveis: rascunho, em revisão, aprovada, implementada. A direção v
 | 6. Cadastrar quiz com gabarito | UC004 | alta fidelidade em JPEG, em revisão | redesenhar no Figma |
 | 7. Dashboard com filtro | UC007 | alta fidelidade em JPEG, em revisão | redesenhar no Figma |
 | 8. Gerenciar usuários | UC008 | alta fidelidade em JPEG, em revisão | redesenhar no Figma |
+
+## Andamento do redesenho no Figma (2026-12-03)
+
+| Parte | Situação |
+|---|---|
+| Biblioteca de componentes, ícones Phosphor e tokens (seções 8.7 e 8.9 do design system) | concluída, em revisão |
+| Estados do item 10 em desktop (1440) e laptop (1280), tema claro | feitos e auditados, aguardando a aprovação do Lucas (G7) |
+| Tablet (768) e telefone (390), tema claro | feitos; rodadas G8, G9 e G10 aplicadas, aguardando a revisão do Lucas (G10b); escuro regenerado na E5; pendências em [pendencias-g8.md](pendencias-g8.md) |
+| Tema escuro | regenerado por clone do Claro (G11), conferido por amostra; reações do protótipo remapeadas; os quatro fluxos ficam na página única `Protótipo` |
+| Protótipo navegável (6A: cabeçalho, caminho feliz, X do Swal com BACK, pontos de partida; spike 6B de `matriculado`) e movimento nos componentes (6C) | feitos; falta generalizar 6B, overlay de toast e Swal, marco M5 e vídeos de evidência (E8) |
+| Exportação dos PNG para o item 10 e remoção dos HTML | pendente |
 
 Os 24 protótipos HTML de `especificacao/10-especificacoes-de-caso-de-uso/prototipos/html/` continuam até a exportação do Figma.
 

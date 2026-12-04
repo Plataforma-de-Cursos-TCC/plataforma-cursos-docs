@@ -15,9 +15,14 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Adicionado
 
+- Rodada G11 do redesenho no Figma (página única `Protótipo` com os quatro fluxos, Escuro regerado por clone do Claro, aba "Nota média" no UC010 telefone, Swal "Notas preservadas" com "Ver quiz", UC009-FB-1c em tela cheia nos quatro dispositivos, etiqueta `ai`, alertas no Chat do Tutor, página `Componentes` reempacotada sem sobreposição) e atualização da seção 8.9 do design system e da skill `figma-senior`, porque a revisão do Lucas pediu esses ajustes (#194).
+- Rodada G10 do redesenho no Figma (Tutor de IA final com estados fechado, convite, aberto e expandido, critérios de senha abaixo de "Nova senha", tema em uma linha, UC015-A1-1 igual ao formulário de criar, "Ordem:" nos cartões, página Componentes sem sobreposição) e issues de estudo (#195) e de skill de conferência (#196), porque a revisão G9 do Lucas pediu esses ajustes (#194).
+- Rodada G9 do redesenho no Figma (Swal com X e botões empilhados no telefone, aba de status encaixada nos cartões, Chat do Tutor v2, Player 16:9 com tela cheia, recorte de telefone, UC015 com prévia do vídeo) e atualização das seções 8.5 e 8.9 do design system, porque a revisão G8b do Lucas pediu esses ajustes (#194).
+- Rodada de ajustes G8 do redesenho no Figma (toast no canto superior direito, Swal centralizado com botões lado a lado, tablet e telefone refeitos, perfil do Instrutor, recorte de capa, Tutor de IA em dois modos) e regras de feedback na seção 8.5 do design system, porque a revisão do Lucas pediu padrão único de aviso e telas responsivas (#194).
 - Pesquisa dos recursos do Figma (`docs/pesquisas/figma-recursos.md`) e skill `figma-senior`, com cinco testes no arquivo scratch, para gerar as telas por script sem tentativa e erro; fecha a pré-fase do redesenho no Figma (#194).
 - Pesquisa de referências de design e ADR-0020 (D20), que mantém o design system Institucional Confiável, fecha os tokens `warning`, `info` e `ai`, as correções de contraste do escuro e as regras de estado e feedback, e define o Figma como fonte das telas, porque o sistema vinha de valores estimados de JPEG (#192).
 - Inventário de telas em `docs/telas.md` (#192).
+- Seções 8.7 (ícones Phosphor), 8.8 (movimento: duração, curva, `prefers-reduced-motion`, ponte para CSS e Framer Motion, vídeos de evidência) e 8.9 (biblioteca no Figma) no design system, e andamento do redesenho em `docs/telas.md`, porque o Figma ganhou animação por keyframes e a biblioteca precisa ficar espelhada no código (#194).
 
 ## [2.0.7] - 2026-11-26
 
