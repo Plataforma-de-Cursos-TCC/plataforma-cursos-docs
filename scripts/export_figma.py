@@ -2,9 +2,8 @@
 """Exporta os quadros do Figma (página Protótipo) como PNG para o item 10.
 
 Substitui scripts/render_prototypes.py. Lê a árvore pela API REST do Figma e grava:
-  laptop, claro   -> prototipos/png/<UC>/<png>.png            (é a que entra no DOCX)
-  laptop, escuro  -> prototipos/png/escuro/<UC>/<png>.png
-  outro dispositivo -> prototipos/png/<dispositivo>/<UC>/<png>.png e .../<dispositivo>/escuro/<UC>/
+  <dispositivo>, claro  -> prototipos/png/<dispositivo>/<UC>/<png>.png   (laptop é o que entra no DOCX)
+  <dispositivo>, escuro -> prototipos/png/<dispositivo>/escuro/<UC>/<png>.png
 Os quadros se chamam "UCxxx-yy-n / dispositivo"; os reusos ("@" nas listas de estados) viram cópia
 do PNG de origem. Quadros com sufixo ("... / chat-fechado") não estão na lista e são só avisados.
 
@@ -97,7 +96,7 @@ def quadros(tok):
 
 
 def destino(png, dispositivo, tema):
-    p = PNG if dispositivo == "laptop" else PNG / dispositivo
+    p = PNG / dispositivo
     if tema == "escuro":
         p = p / "escuro"
     return p / png[:5] / f"{png}.png"

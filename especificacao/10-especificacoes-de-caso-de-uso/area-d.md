@@ -15,15 +15,15 @@
   5. O sistema exibe a resposta no chat e a salva no histórico de conversa.
   6. Este caso de uso é finalizado.
 
-  ![tutor de IA aberto e vazio](prototipos/png/UC001/UC001-FB-1.png)
+  ![tutor de IA aberto e vazio](prototipos/png/laptop/UC001/UC001-FB-1.png)
 
   *Figura 0 – UC001, fluxo básico: tutor de IA aberto e vazio*
 
-  ![pergunta enviada ao Tutor de IA](prototipos/png/UC001/UC001-FB-2.png)
+  ![pergunta enviada ao Tutor de IA](prototipos/png/laptop/UC001/UC001-FB-2.png)
 
   *Figura 0 – UC001, fluxo básico: pergunta enviada ao Tutor de IA*
 
-  ![resposta do Tutor de IA](prototipos/png/UC001/UC001-FB-3.png)
+  ![resposta do Tutor de IA](prototipos/png/laptop/UC001/UC001-FB-3.png)
 
   *Figura 0 – UC001, fluxo básico: resposta do Tutor de IA*
 - **Fluxos alternativos:**
@@ -32,7 +32,7 @@
     - A-1.2 O Tutor de IA informa que não tem essa informação no material do curso e sugere reformular a pergunta.
     - A-1.3 Este caso de uso retorna ao fluxo básico (passo 2).
 
-    ![tutor sem informação no material](prototipos/png/UC001/UC001-A1-1.png)
+    ![tutor sem informação no material](prototipos/png/laptop/UC001/UC001-A1-1.png)
 
     *Figura 0 – UC001, fluxo alternativo A1: tutor sem informação no material*
   - **A2 – O Aluno reabre uma conversa anterior**
@@ -40,7 +40,7 @@
     - A-2.2 O sistema carrega as mensagens anteriores no chat.
     - A-2.3 Este caso de uso retorna ao fluxo básico (passo 2).
 
-    ![histórico de perguntas no chat](prototipos/png/UC001/UC001-A2-1.png)
+    ![histórico de perguntas no chat](prototipos/png/laptop/UC001/UC001-A2-1.png)
 
     *Figura 0 – UC001, fluxo alternativo A2: histórico de perguntas no chat*
   - **A3 – O Aluno adquire pacote de créditos extras do Tutor de IA**
@@ -54,7 +54,7 @@
     - E-1.2 O sistema avisa que o conteúdo ainda está sendo preparado e sugere tentar novamente mais tarde.
     - E-1.3 Este caso de uso é finalizado.
 
-    ![conteúdo em preparo](prototipos/png/UC001/UC001-E1-1.png)
+    ![conteúdo em preparo](prototipos/png/laptop/UC001/UC001-E1-1.png)
 
     *Figura 0 – UC001, fluxo de exceção E1: conteúdo em preparo*
   - **E2 – Limite de mensagens atingido**
@@ -62,7 +62,7 @@
     - E-2.2 O sistema bloqueia o novo envio com código HTTP 429 `TOO_MANY_REQUESTS` (NOTTINGHAM; FIELDING, 2012), informa o tempo restante no cabeçalho `Retry-After` (FIELDING; NOTTINGHAM; RESCHKE, 2022) a partir do controle de taxa no Redis (REDIS, 2024), e oferece a aquisição de pacote de créditos extras (A-3).
     - E-2.3 Este caso de uso é finalizado.
 
-    ![limite de mensagens atingido](prototipos/png/UC001/UC001-E2-1.png)
+    ![limite de mensagens atingido](prototipos/png/laptop/UC001/UC001-E2-1.png)
 
     *Figura 0 – UC001, fluxo de exceção E2: limite de mensagens atingido*
   - **E3 – Tutor de IA indisponível**
@@ -70,7 +70,7 @@
     - E-3.2 O sistema devolve eventual crédito reservado de pacote extra (preservando o saldo do Aluno, TC218), informa o erro no chat, mantém a pergunta digitada e oferece tentar novamente.
     - E-3.3 Este caso de uso é finalizado.
 
-    ![Tutor de IA indisponível, pergunta mantida](prototipos/png/UC001/UC001-E3-1.png)
+    ![Tutor de IA indisponível, pergunta mantida](prototipos/png/laptop/UC001/UC001-E3-1.png)
 
     *Figura 0 – UC001, fluxo de exceção E3: Tutor de IA indisponível, pergunta mantida*
   - **E4 – Aluno sem matrícula no curso**
@@ -78,7 +78,7 @@
     - E-4.2 O sistema não abre o chat e sugere a matrícula no curso (UC003).
     - E-4.3 Este caso de uso é finalizado.
 
-    ![aula bloqueada: matricule-se para assistir e usar o Tutor de IA](prototipos/png/UC009/UC009-E1-1.png)
+    ![aula bloqueada: matricule-se para assistir e usar o Tutor de IA](prototipos/png/laptop/UC009/UC009-E1-1.png)
 
     *Figura 0 – UC001, fluxo de exceção E4: aula bloqueada: matricule-se para assistir e usar o Tutor de IA*
 
@@ -99,7 +99,7 @@
   5. O sistema exibe os gráficos atualizados no dashboard.
   6. Este caso de uso é finalizado.
 
-  ![dashboard do Instrutor com todos os cursos](prototipos/png/UC007/UC007-FB-1.png)
+  ![dashboard do Instrutor com todos os cursos](prototipos/png/laptop/UC007/UC007-FB-1.png)
 
   *Figura 0 – UC007, fluxo básico: dashboard do Instrutor com todos os cursos*
 - **Fluxos alternativos:**
@@ -108,7 +108,7 @@
     - A-1.2 O sistema restringe a agregação aos dados desse curso.
     - A-1.3 Este caso de uso retorna ao fluxo básico (passo 4).
 
-    ![dashboard filtrado pelo curso "Fundamentos de Pesquisa"](prototipos/png/UC007/UC007-A1-1.png)
+    ![dashboard filtrado pelo curso "Fundamentos de Pesquisa"](prototipos/png/laptop/UC007/UC007-A1-1.png)
 
     *Figura 0 – UC007, fluxo alternativo A1: dashboard filtrado pelo curso "Fundamentos de Pesquisa"*
   - **A2 – O Administrador visualiza todos os cursos**
@@ -116,7 +116,7 @@
     - A-2.2 O sistema considera os dados de todos os cursos da plataforma.
     - A-2.3 Este caso de uso retorna ao fluxo básico (passo 2).
 
-    ![dashboard do Administrador com todos os cursos](prototipos/png/UC007/UC007-A2-1.png)
+    ![dashboard do Administrador com todos os cursos](prototipos/png/laptop/UC007/UC007-A2-1.png)
 
     *Figura 0 – UC007, fluxo alternativo A2: dashboard do Administrador com todos os cursos*
 - **Fluxos de exceção:**
@@ -125,7 +125,7 @@
     - E-1.2 O sistema exibe mensagem de erro e mantém o último intervalo válido selecionado.
     - E-1.3 Este caso de uso retorna ao fluxo básico (passo 2).
 
-    ![erro "Data final anterior à data inicial"](prototipos/png/UC007/UC007-E1-1.png)
+    ![erro "Data final anterior à data inicial"](prototipos/png/laptop/UC007/UC007-E1-1.png)
 
     *Figura 0 – UC007, fluxo de exceção E1: erro "Data final anterior à data inicial"*
   - **E2 – Nenhum aluno com atividade no período selecionado**
@@ -133,7 +133,7 @@
     - E-2.2 O sistema exibe um aviso claro de que não há dados, sem erro.
     - E-2.3 Este caso de uso é finalizado.
 
-    ![aviso "Nenhum aluno com atividade no período selecionado"](prototipos/png/UC007/UC007-E2-1.png)
+    ![aviso "Nenhum aluno com atividade no período selecionado"](prototipos/png/laptop/UC007/UC007-E2-1.png)
 
     *Figura 0 – UC007, fluxo de exceção E2: aviso "Nenhum aluno com atividade no período selecionado"*
 
@@ -154,15 +154,15 @@
   5. O sistema revoga o acesso imediatamente (em caso de bloqueio, via blocklist no Redis (REDIS, 2024) e revogação de refresh tokens) ou restaura o acesso (em caso de desbloqueio) e grava o evento em `AuditLog`.
   6. Este caso de uso é finalizado.
 
-  ![lista de usuários com avatar e perfis](prototipos/png/UC008/UC008-FB-1.png)
+  ![lista de usuários com avatar e perfis](prototipos/png/laptop/UC008/UC008-FB-1.png)
 
   *Figura 0 – UC008, fluxo básico: lista de usuários com avatar e perfis*
 
-  ![modal de confirmação "Bloquear João Silva?"](prototipos/png/UC008/UC008-FB-2.png)
+  ![modal de confirmação "Bloquear João Silva?"](prototipos/png/laptop/UC008/UC008-FB-2.png)
 
   *Figura 0 – UC008, fluxo básico: modal de confirmação "Bloquear João Silva?"*
 
-  ![lista com João Silva bloqueado](prototipos/png/UC008/UC008-FB-3.png)
+  ![lista com João Silva bloqueado](prototipos/png/laptop/UC008/UC008-FB-3.png)
 
   *Figura 0 – UC008, fluxo básico: lista com João Silva bloqueado*
 - **Fluxos alternativos:**
@@ -171,7 +171,7 @@
     - A-1.2 O sistema exibe somente os usuários daquele perfil.
     - A-1.3 Este caso de uso retorna ao fluxo básico (passo 1).
 
-    ![lista filtrada pelo perfil Aluno](prototipos/png/UC008/UC008-A1-1.png)
+    ![lista filtrada pelo perfil Aluno](prototipos/png/laptop/UC008/UC008-A1-1.png)
 
     *Figura 0 – UC008, fluxo alternativo A1: lista filtrada pelo perfil Aluno*
   - **A2 – O Administrador cancela a ação na confirmação**
@@ -179,7 +179,7 @@
     - A-2.2 O sistema descarta a ação selecionada, sem alterar o status do usuário.
     - A-2.3 Este caso de uso retorna ao fluxo básico (passo 1).
 
-    ![lista de usuários sem alteração após cancelar](prototipos/png/UC008/UC008-FB-1.png)
+    ![lista de usuários sem alteração após cancelar](prototipos/png/laptop/UC008/UC008-FB-1.png)
 
     *Figura 0 – UC008, fluxo alternativo A2: lista de usuários sem alteração após cancelar*
   - **A3 – O Administrador aciona “Excluir”**
@@ -194,7 +194,7 @@
     - A-4.5 O sistema grava o novo perfil via `UserService.changeRole` (Área A); caso o novo perfil seja Instrutor, cria automaticamente o registro vazio de perfil de instrutor via `InstructorProfileService.createEmpty` (Área A, TC236); em seguida revoga as sessões de refresh ativas via `SessionService.revokeAllByUser` (Área A), adiciona o identificador único do token (*JWT ID* - `jti`) atual (JONES; BRADLEY; SAKIMURA, 2015) na blocklist do Redis (REDIS, 2024), registra a alteração na trilha de auditoria (`ROLE_CHANGE`, informando `oldRole` e `newRole` em `details`) e atualiza a lista de usuários.
     - A-4.6 Este caso de uso retorna ao fluxo básico (passo 1).
 
-    ![modal de confirmação "Alterar perfil de João Silva?"](prototipos/png/UC008/UC008-A4-1.png)
+    ![modal de confirmação "Alterar perfil de João Silva?"](prototipos/png/laptop/UC008/UC008-A4-1.png)
 
     *Figura 0 – UC008, fluxo alternativo A4: modal de confirmação "Alterar perfil de João Silva?"*
   - **A5 – O Administrador desbloqueia um usuário**
@@ -208,7 +208,7 @@
     - E-1.2 O sistema impede a ação e exibe um aviso informando que não é permitido alterar o status da própria conta.
     - E-1.3 Este caso de uso retorna ao fluxo básico (passo 1).
 
-    ![erro "Não é possível bloquear a própria conta"](prototipos/png/UC008/UC008-E1-1.png)
+    ![erro "Não é possível bloquear a própria conta"](prototipos/png/laptop/UC008/UC008-E1-1.png)
 
     *Figura 0 – UC008, fluxo de exceção E1: erro "Não é possível bloquear a própria conta"*
   - **E2 – Usuário-alvo já removido por outro Administrador**
@@ -216,7 +216,7 @@
     - E-2.2 O sistema informa que o usuário não foi encontrado e atualiza a lista.
     - E-2.3 Este caso de uso retorna ao fluxo básico (passo 1).
 
-    ![erro "Usuário não encontrado"](prototipos/png/UC008/UC008-E2-1.png)
+    ![erro "Usuário não encontrado"](prototipos/png/laptop/UC008/UC008-E2-1.png)
 
     *Figura 0 – UC008, fluxo de exceção E2: erro "Usuário não encontrado"*
   - **E3 – Tentativa de alterar o próprio perfil**
@@ -224,7 +224,7 @@
     - E-3.2 O sistema impede a ação e exibe um aviso.
     - E-3.3 Este caso de uso retorna ao fluxo básico (passo 1).
 
-    ![aviso "Não é possível alterar o próprio perfil"](prototipos/png/UC008/UC008-E3-1.png)
+    ![aviso "Não é possível alterar o próprio perfil"](prototipos/png/laptop/UC008/UC008-E3-1.png)
 
     *Figura 0 – UC008, fluxo de exceção E3: aviso "Não é possível alterar o próprio perfil"*
 
@@ -250,15 +250,15 @@
     - A-1.2 O sistema direciona o Usuário à página inicial do seu perfil.
     - A-1.3 Este caso de uso retorna ao fluxo básico (passo 4).
 
-    ![página inicial do Aluno](prototipos/png/UC003/UC003-FB-2.png)
+    ![página inicial do Aluno](prototipos/png/laptop/UC003/UC003-FB-2.png)
 
     *Figura 0 – UC016, fluxo alternativo A1: página inicial do Aluno*
 
-    ![página inicial do Instrutor](prototipos/png/UC006/UC006-FB-1.png)
+    ![página inicial do Instrutor](prototipos/png/laptop/UC006/UC006-FB-1.png)
 
     *Figura 0 – UC016, fluxo alternativo A1: página inicial do Instrutor*
 
-    ![página inicial do Administrador](prototipos/png/UC007/UC007-A2-1.png)
+    ![página inicial do Administrador](prototipos/png/laptop/UC007/UC007-A2-1.png)
 
     *Figura 0 – UC016, fluxo alternativo A1: página inicial do Administrador*
 
@@ -268,7 +268,7 @@
     - E-1.2 A API responde HTTP 401 `UNAUTHENTICATED` sem exibir os dados da área solicitada; em caso de token expirado com sessão de refresh ativa («manter conectado», ADR-0008), o front-end tenta uma renovação automática e, se não houver refresh token ou se a renovação falhar (bem como em sessão ausente ou revogada), descarta a sessão e direciona o Usuário ao login (UC005) (TC251, TC252, TC255).
     - E-1.3 Este caso de uso é finalizado.
 
-    ![login com aviso de sessão expirada](prototipos/png/UC005/UC005-E2-1.png)
+    ![login com aviso de sessão expirada](prototipos/png/laptop/UC005/UC005-E2-1.png)
 
     *Figura 0 – UC016, fluxo de exceção E1: login com aviso de sessão expirada*
   - **E2 – Perfil sem permissão**
@@ -276,7 +276,7 @@
     - E-2.2 O sistema nega o acesso, registra a tentativa na trilha de auditoria via `AuditService.logAccessDenied` (`ACCESS_DENIED`, RNF016) e direciona o Usuário à sua área inicial.
     - E-2.3 Este caso de uso é finalizado.
 
-    ![tela "Acesso negado" com aviso de perfil sem acesso](prototipos/png/UC016/UC016-E2-1.png)
+    ![tela "Acesso negado" com aviso de perfil sem acesso](prototipos/png/laptop/UC016/UC016-E2-1.png)
 
     *Figura 0 – UC016, fluxo de exceção E2: tela "Acesso negado" com aviso de perfil sem acesso*
 
@@ -298,11 +298,11 @@
   6. O sistema remove o usuário da listagem de usuários ativos e confirma a exclusão.
   7. Este caso de uso é finalizado.
 
-  ![modal de confirmação com aviso de exclusão lógica](prototipos/png/UC018/UC018-FB-1.png)
+  ![modal de confirmação com aviso de exclusão lógica](prototipos/png/laptop/UC018/UC018-FB-1.png)
 
   *Figura 0 – UC018, fluxo básico: modal de confirmação com aviso de exclusão lógica*
 
-  ![lista sem o usuário excluído e aviso "Usuário excluído"](prototipos/png/UC018/UC018-FB-2.png)
+  ![lista sem o usuário excluído e aviso "Usuário excluído"](prototipos/png/laptop/UC018/UC018-FB-2.png)
 
   *Figura 0 – UC018, fluxo básico: lista sem o usuário excluído e aviso "Usuário excluído"*
 - **Fluxos alternativos:**
@@ -311,7 +311,7 @@
     - A-1.2 O sistema fecha a confirmação sem alterar o usuário.
     - A-1.3 Este caso de uso é finalizado.
 
-    ![lista de usuários sem alteração após cancelar](prototipos/png/UC008/UC008-FB-1.png)
+    ![lista de usuários sem alteração após cancelar](prototipos/png/laptop/UC008/UC008-FB-1.png)
 
     *Figura 0 – UC018, fluxo alternativo A1: lista de usuários sem alteração após cancelar*
   - **A2 – O Administrador reativa um usuário excluído**
@@ -335,7 +335,7 @@
     - E-1.2 O sistema impede a exclusão e exibe um aviso.
     - E-1.3 Este caso de uso é finalizado.
 
-    ![erro "Não é possível excluir a própria conta"](prototipos/png/UC018/UC018-E1-1.png)
+    ![erro "Não é possível excluir a própria conta"](prototipos/png/laptop/UC018/UC018-E1-1.png)
 
     *Figura 0 – UC018, fluxo de exceção E1: erro "Não é possível excluir a própria conta"*
   - **E2 – Usuário-alvo já removido por outro Administrador**
@@ -343,7 +343,7 @@
     - E-2.2 O sistema informa que o usuário não foi encontrado e atualiza a lista.
     - E-2.3 Este caso de uso é finalizado.
 
-    ![erro "Usuário não encontrado"](prototipos/png/UC008/UC008-E2-1.png)
+    ![erro "Usuário não encontrado"](prototipos/png/laptop/UC008/UC008-E2-1.png)
 
     *Figura 0 – UC018, fluxo de exceção E2: erro "Usuário não encontrado"*
   - **E3 – Tentativa de reativar conta já anonimizada**
