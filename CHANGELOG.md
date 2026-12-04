@@ -13,6 +13,10 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ## [Não lançado]
 
+### Alterado
+
+- Os PNG do item 10 passam a ficar em `prototipos/png/<dispositivo>/<UC>/` (claro) e `.../<dispositivo>/escuro/<UC>/`, com o laptop em `png/laptop/`, para a pasta dizer o dispositivo; as imagens dos itens 10 apontam para o novo caminho (#198).
+
 ### Adicionado
 
 - `scripts/export_figma.py`: exporta os quadros da página `Protótipo` do Figma como PNG pela API REST (laptop claro e escuro versionados; desktop, tablet e telefone fora do git), com as listas `prototipos/estados-*.txt` como fonte dos nomes (#194).
