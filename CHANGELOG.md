@@ -15,6 +15,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Alterado
 
+- Linha 43 (M5) de `docs/pendencias-g8.md` volta a fazer parte da tabela, que estava quebrada por uma linha em branco (#200).
 - Os PNG do item 10 passam a ficar em `prototipos/png/<dispositivo>/<UC>/` (claro) e `.../<dispositivo>/escuro/<UC>/`, com o laptop em `png/laptop/`, para a pasta dizer o dispositivo; as imagens dos itens 10 apontam para o novo caminho (#198).
 
 ### Adicionado

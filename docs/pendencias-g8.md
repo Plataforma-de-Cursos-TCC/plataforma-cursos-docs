@@ -69,8 +69,7 @@ Tudo que ficar inconclusivo, ambíguo ou não executado durante a leva entra aqu
 | 40 | Variáveis de protótipo | Só `matriculado` está ligada (UC003-FB-1, UC003-A2-1 e UC019-FB-2, 4 dispositivos, Claro e Escuro). Perfil, aula concluída, quiz e tentativas ficaram fora: sem tela que consuma a variável no mesmo fluxo, o valor não mudaria nada | Perfil por ponto de partida (um por perfil); demais variáveis só se o Lucas pedir | Seguir a recomendação: perfil por ponto de partida, demais variáveis só se o Lucas pedir |
 | 41 | Esqueleto `linha` | A API não grava keyframe em variante que é o próprio componente | Sem animação | OK, Esqueleto `linha` segue sem animação |
 | 42 | Botão `carregando` | Ícone fora da propriedade `Ícone` (circle-notch, traço) | Mantido | Colocar dentro da propriedade; mantido pelo limite da API (ver 52, OK) |
-
-| 43 | M5, percurso no modo apresentação | O MCP não abre o modo apresentação; conferi o grafo de reações (desktop, Claro). Do início, só 11 de 30 quadros (A), 8 de 37 (B), 12 de 46 (C) e 3 de 17 (D) são alcançáveis por clique; os alternativos e de erro dependem de dado, não de clique | Todo quadro virou ponto de partida (A 142, B 165, C 207, D 80); cartões do catálogo levam à página do curso | |
+| 43 | M5, percurso no modo apresentação | O MCP não abre o modo apresentação; conferi o grafo de reações (desktop, Claro). Do início, só 11 de 30 quadros (A), 8 de 37 (B), 12 de 46 (C) e 3 de 17 (D) são alcançáveis por clique; os alternativos e de erro dependem de dado, não de clique | Todo quadro virou ponto de partida (A 142, B 165, C 207, D 80); cartões do catálogo levam à página do curso | A verificar pelo Lucas no modo apresentação |
 
 ## Novas pendências do G11
 
