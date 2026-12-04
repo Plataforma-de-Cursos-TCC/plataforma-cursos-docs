@@ -50,7 +50,6 @@ Antes de abrir o PR, rode na raiz do repositório:
 
 ```
 python3 scripts/build_doc.py --check
-python3 scripts/render_prototypes.py --check
 ```
 
-O primeiro valida a lista de itens do documento; o segundo valida a lista de capturas dos protótipos. Os dois só checam a configuração, não geram arquivos.
+Isso valida a lista de itens do documento, sem gerar arquivos. Se mexeu nas telas do Figma, rode também `python3 scripts/export_figma.py --check` (precisa do token do Figma, ver o README).

@@ -67,7 +67,7 @@ Decisão do grupo: a interface e as mensagens ficam só em pt-BR; a estrutura j�
 
 - RNF013 (item 8 e `docs/sdd.md`): voltar a citar o idioma novo.
 - RF001 e US003 (itens 6 e 7), UC012 (idioma inicial no cadastro) e UC013 (campo Idioma no perfil), com os critérios de aceite correspondentes.
-- Protótipos `meu-perfil` e `cadastro` (item 10): incluir o seletor e regerar as capturas com `python3 scripts/render_prototypes.py`.
+- Protótipos `meu-perfil` e `cadastro` (item 10): incluir o seletor no Figma e regerar as capturas com `python3 scripts/export_figma.py`.
 - Item 12: incluir o idioma novo na lista de idiomas ativos do dicionário de `User.locale`; item 13: novo valor em `Locale`; regerar os PNGs com draw.io.
 - Item 15: casos de teste do UC012 e do UC013 para o seletor e para o idioma padrão.
 - Conteúdo do curso e resposta do Tutor de IA: decidir à parte (fora do escopo hoje).

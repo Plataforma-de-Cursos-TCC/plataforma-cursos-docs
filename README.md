@@ -36,7 +36,7 @@ O repositório começa cru. Cada parte da estrutura abaixo entra por um pull req
 ├── especificacao/             a entrega: itens 1 a 11 do template da disciplina
 ├── entregas/                  plano de tarefas e critérios de aceite de cada entrega
 ├── scripts/build_doc.py       gera o DOCX da especificação a partir do Template.docx
-├── scripts/render_prototypes.py  renderiza os protótipos HTML do item 10 em PNG
+├── scripts/export_figma.py    exporta os quadros do Figma (página Protótipo) em PNG para o item 10
 ├── scripts/drawio-seqgen/     gera os diagramas de sequência (.drawio) e o ícone de tipo do item 13
 ├── .claude/commands/          comandos do Claude Code do projeto (`/review-saas-cursos`)
 │
@@ -59,12 +59,12 @@ O repositório começa cru. Cada parte da estrutura abaixo entra por um pull req
 ## Gerar o documento
 
 ```sh
-python3 scripts/build_doc.py [de] [até] --template "caminho/ESSW - Especificacao de Projeto - Template.docx"
+python3 scripts/build_doc.py [de] [até]
 ```
 
-Gera `build/Especificação - itens <de>-<até>.docx` com capa, sumário, cabeçalho, rodapé e a declaração de uso de IA no fim. O padrão é `1 11` (escopo do RA1); `1 15` inclui os itens do RA2 (12 a 15), com as áreas ainda sem conteúdo marcadas como "a preencher". O template também pode vir da variável `ESSW_TEMPLATE`. Precisa de pandoc, LibreOffice (`soffice`) e python-docx. A pasta `build/` não é versionada.
+Gera `build/Especificação - itens <de>-<até>.docx` com capa, sumário, cabeçalho, rodapé e a declaração de uso de IA no fim. O padrão é `1 11` (escopo do RA1); `1 15` inclui os itens do RA2 (12 a 15), com as áreas ainda sem conteúdo marcadas como "a preencher". O template da disciplina fica em `scripts/template/ESSW-template.docx`; `--template` ou a variável `ESSW_TEMPLATE` trocam por outro. Precisa de pandoc, LibreOffice (`soffice`) e python-docx. A pasta `build/` não é versionada.
 
-Os protótipos de tela do item 10 são HTML em `especificacao/10-especificacoes-de-caso-de-uso/prototipos/html/`, um layout por arquivo, com o estado escolhido por `?estado=`. A lista de capturas fica em `html/estados-*.txt`, e `python3 scripts/render_prototypes.py` gera as PNG em `prototipos/png/<UC>/` (claro, as do DOCX) e `prototipos/png/escuro/<UC>/`; requer Google Chrome instalado; `--check` só valida a lista).
+Os protótipos de tela do item 10 vivem no Figma (página Protótipo, um quadro por estado e dispositivo). A lista de capturas fica em `especificacao/10-especificacoes-de-caso-de-uso/prototipos/estados-*.txt`, e `python3 scripts/export_figma.py` baixa os PNG pela API do Figma: laptop claro em `prototipos/png/<UC>/` (é o que entra no DOCX) e escuro em `png/escuro/<UC>/` (versionados); desktop, tablet e telefone saem em `png/<dispositivo>/`, fora do git. Precisa de token pessoal do Figma com escopo `file_content:read`, em `FIGMA_TOKEN` ou em `~/.config/figma/token` (nunca no repositório); `--check` só valida nomes e contagem.
 
 ## Como trabalhamos
 

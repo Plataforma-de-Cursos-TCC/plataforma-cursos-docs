@@ -6,8 +6,8 @@ Uso:
     python3 scripts/build_doc.py --check
 
 Exemplos: `1 11` gera o RA1 (padrão), `6 8` só os itens 6 a 8, `1 15` tudo.
-O template da disciplina não fica no repositório: passe --template ou
-defina ESSW_TEMPLATE. Precisa de pandoc, soffice (LibreOffice) e pdftotext
+O template da disciplina fica em scripts/template/ESSW-template.docx (padrão);
+--template ou ESSW_TEMPLATE trocam por outro. Precisa de pandoc, soffice (LibreOffice) e pdftotext
 (o soffice gera um PDF interno só para numerar as páginas do sumário).
 """
 import argparse
@@ -1449,7 +1449,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("de", nargs="?", type=int, default=1)
     ap.add_argument("ate", nargs="?", type=int, default=11, metavar="até")
-    ap.add_argument("--template", default=os.environ.get("ESSW_TEMPLATE"))
+    ap.add_argument("--template", default=os.environ.get("ESSW_TEMPLATE") or str(Path(__file__).resolve().parent / "template/ESSW-template.docx"))
     ap.add_argument("--saida", default=str(REPO / "build"))
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()

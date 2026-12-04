@@ -1,0 +1,43 @@
+# Armadilhas da Plugin API (todas confirmadas)
+
+Ordem certa para um filho com `FILL`: criar pai com `layoutMode` -> `appendChild` -> `resize()` -> `layoutSizing*`. `resize()` zera o dimensionamento, então vem antes.
+- `HUG` só em quadro de auto layout ou texto; `FILL` só em filho de auto layout. `layoutSizing*` usa `FIXED|HUG|FILL`; `primaryAxisSizingMode` e `counterAxisSizingMode` usam `FIXED|AUTO`.
+- Texto com quebra: `textAutoResize='HEIGHT'` + largura fixa; só `FILL` colapsa o texto.
+- Cores de 0 a 1; paint `{type:'SOLID', color:{r,g,b}, opacity}`, sem `a` na cor. `fills` e `strokes` são somente leitura: clonar, alterar, reatribuir.
+- `await` em toda Promise. Fonte carregada (`loadFontAsync`) antes de `characters`, `fontName`, `appendChild` com texto, `setBoundVariable` de texto. Inter: `Semi Bold`.
+- `await figma.setCurrentPageAsync(p)`, uma vez por chamada; o contexto volta à primeira página a cada chamada.
+- `figma.notify`, `setPluginData`, `createImageAsync`, `loadAllPagesAsync` não funcionam.
+- `componentPropertyDefinitions` só em `COMPONENT_SET` ou componente sem conjunto; nunca em variante.
+- Nó pode sumir após `await`: conferir `node.removed`.
+- Nó novo no topo da página nasce em (0,0): posicionar longe dos existentes.
+- Chamada com no máximo 100 KiB de JSON; devolver IDs e contagens, não árvores.
+- `getBoundVariable`/`valuesByMode` em massa estouram o retorno: ler por ID.
+- **`createFrame()` e `createAutoLayout()` nascem com fill branco.** Contêiner sem fundo próprio leva `fills = []`; senão, no modo Escuro vira bloco branco sobre texto claro (bug real do teste da skill).
+- **Screenshot nos dois temas é obrigatório** depois de montar tela ou componente: o bug acima só aparece no Escuro. Conferência estrutural (bounds, modos) não basta.
+- `combineAsVariants` empilha as variantes em (0,0): posicionar com folga e redimensionar o conjunto depois.
+- `SectionNode` não usa `resize()`: usar `section.resizeWithoutConstraints(w, h)`. Criar com `figma.createSection()`.
+- Ícone SVG (`figma.createNodeFromSvg`) mantém `#000000` solto: iterar `icone.findAll(n => n.type === 'VECTOR')` e ligar `fills`/`strokes` à variável.
+- Nunca encadear `findOne(...).propriedade`: guardar o nó, checar `null`, só então usar (regra 3c do `figma-use`).
+- Chamadas `use_figma` que escrevem no mesmo arquivo rodam em sequência, nunca em paralelo; leitura pode paralelizar.
+- **Sombra funciona** (elevação com blur e anel com spread, inclusive com `setBoundVariableForEffect`), testada no scratch na Fase 3; uma primeira conclusão de que não renderizava estava errada. Dentro das variantes do Botão a sombra de anel não apareceu e a causa não foi isolada; para anel de foco usar o retângulo filho `anel-foco` (`layoutPositioning='ABSOLUTE'`, `STRETCH`, offset -4, contorno 2 px em `cor/focus-ring`), que é confiável. Elevação (Modal, Toast, cartão elevado) usa estilo de efeito `elevacao/N`.
+- `use_figma` que lança erro desfaz tudo; o `return` também conta: variável declarada com `let` dentro de um laço não existe fora dele.
+- Aninhar `setBoundVariable('minHeight', v)` funciona em componente com auto layout (alvo mínimo de 44 px ligado a `alvo-minimo`).
+- `createAutoLayout()` e componentes cortam o conteúdo por padrão: filho absoluto fora dos limites (anel de foco) só aparece com `clipsContent = false` no pai direto (a caixa) e no componente.
+- Propriedade TEXT ligada a vários nós uniformiza o texto de todas as variantes: o texto específico por tipo vira override na instância.
+- Espelhamento silencioso: um quadro `overlay-modal` com `relativeTransform` `[[1,0,0],[0,-1,0]]` renderiza vazio (altura 0) e `y` parece 0. Varrer `det < 0` e regravar a identidade `[[1,0,0],[0,1,0]]`; checar também `absoluteRenderBounds.height`.
+- Sublayer de instância: `componentPropertyReferences` e `relativeTransform` não se gravam; altere o componente principal.
+- Filho `ABSOLUTE` de instância (aba de status, X do Swal): `x`/`constraints` não se gravam na instância. Ancorar no componente com `constraints={horizontal:'MAX'}` e `x = largura - largura do filho`; instâncias existentes só reposicionam após `resize(w+1,h); resize(w,h)`.
+- Walker que concatena propriedade `symbol`/`figma.mixed` lança `cannot convert symbol to string`: checar `typeof` antes.
+- Aba que sobressai do cartão: contêiner da lista com `clipsContent=false`, sem stroke/fill próprio, `itemSpacing >= 28` e `paddingTop >= 14`.
+- Variante de component set não se arruma sozinha: depois de `combineAsVariants` ou de clonar variantes, regrade em linhas (gap 24) e `resizeWithoutConstraints` no conjunto; varrer sobreposição entre variantes.
+- Ao reordenar linhas de quadros numa seção, mover junto os rótulos (`rotulo-*`, 48 px acima) e redimensionar a seção.
+- Radios que vieram de coluna têm largura FIXED: ao virar linha, `layoutSizingHorizontal='HUG'` em cada um.
+- Barra com foco que sai do campo: `clipsContent=false` no contêiner da barra, senão o anel de foco corta.
+- Etiqueta aninhada em bolha com auto layout herda `FILL` e estica: gravar `layoutSizingHorizontal='HUG'` no componente e varrer instâncias (`FILL` = 0).
+- Alertas do Chat v2 são booleanos de instância (`Alerta info`, `Alerta warning`, `Alerta danger`); ligar o booleano e ocultar a bolha original (`visible=false`) em vez de remover.
+- `resize()` em nó cujo pai tem auto layout ou proporção travada pode não pegar: `unlockAspectRatio()` antes (o `targetAspectRatio` deriva a largura da altura) e relayout forçado por `resize(w+1,h); resize(w,h)`.
+- `x`/`y` não se gravam em filho de instância (`relative-transform`): usar constraints no componente e redimensionar a instância; `layoutPositioning='ABSOLUTE'` só em pai com auto layout.
+- Mover seção entre páginas com `appendChild` preserva ids e reações, mas `flowStartingPoints` é por página e precisa ser reatribuído; `NAVIGATE` passa a valer entre fluxos na mesma página.
+- Escuro por clone: `clone()` da seção Claro reaponta destinos `NAVIGATE` para dentro da nova seção; gravar o modo Tema Escuro na seção e em cada quadro, e remapear os pontos de partida por nome de quadro. O modo Dispositivo continua explícito por quadro.
+- Texto e ícone sobre vídeo não usam `cor/bg` (vira escuro no tema escuro): usar `cor/video-fg`.
+- `isExposedInstance = true` só vale em instância primária (filha direta do componente, sem instância no caminho); erro `Can only expose primary instances`. Para expor etiqueta aninhada: expor no componente intermediário e depois expor o intermediário no cartão.
