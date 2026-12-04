@@ -15,3 +15,8 @@ __pycache__/
 
 # Prints dos gates do Figma: evidencia local, nao versionar
 docs/figma/evidencias/
+
+# PNG de desktop, tablet e telefone exportados do Figma: so o laptop vai para o git
+especificacao/10-especificacoes-de-caso-de-uso/prototipos/png/desktop/
+especificacao/10-especificacoes-de-caso-de-uso/prototipos/png/tablet/
+especificacao/10-especificacoes-de-caso-de-uso/prototipos/png/telefone/

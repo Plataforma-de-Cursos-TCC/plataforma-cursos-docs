@@ -30,9 +30,9 @@ Estados possíveis: rascunho, em revisão, aprovada, implementada. A direção v
 | Tablet (768) e telefone (390), tema claro | feitos; rodadas G8, G9 e G10 aplicadas, aguardando a revisão do Lucas (G10b); escuro regenerado na E5; pendências em [pendencias-g8.md](pendencias-g8.md) |
 | Tema escuro | regenerado por clone do Claro (G11), conferido por amostra; reações do protótipo remapeadas; os quatro fluxos ficam na página única `Protótipo` |
 | Protótipo navegável (6A: cabeçalho, caminho feliz, X do Swal com BACK, pontos de partida; spike 6B de `matriculado`) e movimento nos componentes (6C) | feitos; falta generalizar 6B, overlay de toast e Swal, marco M5 e vídeos de evidência (E8) |
-| Exportação dos PNG para o item 10 e remoção dos HTML | pendente |
+| Exportação dos PNG para o item 10 e remoção dos HTML | concluído |
 
-Os 24 protótipos HTML de `especificacao/10-especificacoes-de-caso-de-uso/prototipos/html/` continuam até a exportação do Figma.
+Os protótipos HTML foram removidos; os PNG do item 10 saem do Figma por `scripts/export_figma.py`.
 
 ## Ligações
 
