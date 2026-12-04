@@ -314,7 +314,7 @@ Regras: nada acima de 300 ms em ação do usuário; nada que bloqueie a interaç
 
 Limite: variante que é o próprio componente (Esqueleto `linha`) não aceita keyframe pela API (`Cannot write animations to product components`).
 
-**Vídeos de evidência**: ao final do redesenho, o fluxo de cada área é exportado em MP4 (`export_video`) e guardado fora do Figma, porque a URL do Figma expira em até 7 dias; o endereço fixo entra nas referências do documento e, em alguns casos de uso, no início da especificação para mostrar como a interação funciona. [Inferência]
+**Vídeos de evidência**: ao final do redesenho, o fluxo de cada área é exportado em MP4 (`export_video`) e guardado fora do Figma, porque a URL do Figma expira em até 7 dias; o endereço fixo é a Release `evidencias-figma-g11` do GitHub (quatro MP4, um por fluxo, tema Claro, gerados da página `Vídeos` do Figma, com 2,2 s por tela e fade de 0,3 s); ele entra nas referências do documento e, em alguns casos de uso, no início da especificação para mostrar como a interação funciona. [Inferência]
 
 ### 8.9 Biblioteca no Figma
 

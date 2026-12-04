@@ -29,7 +29,8 @@ Estados possíveis: rascunho, em revisão, aprovada, implementada. A direção v
 | Estados do item 10 em desktop (1440) e laptop (1280), tema claro | feitos e auditados, aguardando a aprovação do Lucas (G7) |
 | Tablet (768) e telefone (390), tema claro | feitos; rodadas G8, G9 e G10 aplicadas, aguardando a revisão do Lucas (G10b); escuro regenerado na E5; pendências em [pendencias-g8.md](pendencias-g8.md) |
 | Tema escuro | regenerado por clone do Claro (G11), conferido por amostra; reações do protótipo remapeadas; os quatro fluxos ficam na página única `Protótipo` |
-| Protótipo navegável (6A: cabeçalho, caminho feliz, X do Swal com BACK, pontos de partida; spike 6B de `matriculado`) e movimento nos componentes (6C) | feitos; falta generalizar 6B, overlay de toast e Swal, marco M5 e vídeos de evidência (E8) |
+| Protótipo navegável (6A: cabeçalho, caminho feliz, X do Swal com BACK, pontos de partida; spike 6B de `matriculado`) e movimento nos componentes (6C) | feitos; falta generalizar 6B, overlay de toast e Swal e o marco M5 |
+| Vídeos de evidência (E8) | concluído: quatro MP4, um por fluxo, tema Claro, na [Release `evidencias-figma-g11`](https://github.com/Plataforma-de-Cursos-TCC/plataforma-cursos-docs/releases/tag/evidencias-figma-g11); a timeline de cada um fica na página `Vídeos` do Figma |
 | Exportação dos PNG para o item 10 e remoção dos HTML | concluído |
 
 Os protótipos HTML foram removidos; os PNG do item 10 saem do Figma por `scripts/export_figma.py`.

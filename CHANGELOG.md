@@ -19,6 +19,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Adicionado
 
+- Vídeos de evidência do protótipo (E8): quatro MP4, um por fluxo, tema Claro, na Release `evidencias-figma-g11`, gerados por `export_video` a partir da página `Vídeos` do Figma (#202).
 - `scripts/export_figma.py`: exporta os quadros da página `Protótipo` do Figma como PNG pela API REST (laptop claro e escuro versionados; desktop, tablet e telefone fora do git), com as listas `prototipos/estados-*.txt` como fonte dos nomes (#194).
 - Rodada G11 do redesenho no Figma (página única `Protótipo` com os quatro fluxos, Escuro regerado por clone do Claro, aba "Nota média" no UC010 telefone, Swal "Notas preservadas" com "Ver quiz", UC009-FB-1c em tela cheia nos quatro dispositivos, etiqueta `ai`, alertas no Chat do Tutor, página `Componentes` reempacotada sem sobreposição) e atualização da seção 8.9 do design system e da skill `figma-senior`, porque a revisão do Lucas pediu esses ajustes (#194).
 - Rodada G10 do redesenho no Figma (Tutor de IA final com estados fechado, convite, aberto e expandido, critérios de senha abaixo de "Nova senha", tema em uma linha, UC015-A1-1 igual ao formulário de criar, "Ordem:" nos cartões, página Componentes sem sobreposição) e issues de estudo (#195) e de skill de conferência (#196), porque a revisão G9 do Lucas pediu esses ajustes (#194).
