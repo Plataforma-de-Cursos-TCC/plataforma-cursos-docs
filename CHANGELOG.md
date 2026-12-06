@@ -20,6 +20,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Adicionado
 
+- Estudo de conceitos de design, UI, UX, venda e acessibilidade (`docs/pesquisas/estudo-design-ui-ux-venda.md`, fontes F100 a F129) com lista do que conferir em cada uma das 8 telas, base da conferência final do Figma antes da implementação (#204).
 - Pesquisa regulatória do Código de Defesa do Consumidor e do Decreto 7.962/2013 aplicados à matrícula, ao pagamento simulado e à página do curso, com 12 lacunas e 10 pontos para o professor ou o jurídico (#203).
 - Vídeos de evidência do protótipo (E8): quatro MP4, um por fluxo, tema Claro, na Release `evidencias-figma-g11`, gerados por `export_video` a partir da página `Vídeos` do Figma (#202).
 - `scripts/export_figma.py`: exporta os quadros da página `Protótipo` do Figma como PNG pela API REST (laptop claro e escuro versionados; desktop, tablet e telefone fora do git), com as listas `prototipos/estados-*.txt` como fonte dos nomes (#194).
