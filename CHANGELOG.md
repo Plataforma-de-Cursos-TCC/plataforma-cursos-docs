@@ -21,6 +21,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Adicionado
 
+- Pesquisa de interpretação jurídica (`pesquisa/interpretacao-juridica.md`) e ADR-0021 em status proposta, com opções e recomendação para base legal por dado, menores, agente de pequeno porte, Encarregado, carência de 30 dias e retenção de logs, porque esses pontos precisam de decisão do grupo e validação do professor antes de mexer em ROPA, RIPD e especificação (#211).
 - Pesquisa regulatória da ANPD sobre IA generativa aplicada ao Tutor de IA (transparência, avisos ao Aluno, art. 20 da LGPD, RIPD e menores sob o ECA Digital e o Decreto nº 12.880/2026), com 12 lacunas e 6 pontos para o professor ou o jurídico (#208).
 - Pesquisa regulatória da Lei do Software (Lei nº 9.609/1998, Decreto nº 2.556/1998) e das licenças das dependências e serviços da stack, com inventário de compatibilidade com produto fechado, lacunas e pontos para o professor ou o jurídico (#207).
 - Pesquisa regulatória de acessibilidade (Lei Brasileira de Inclusão, WCAG 2.2 AA e normas correlatas) aplicada às telas, ao player e ao Tutor de IA, com lacunas e pontos para o professor ou o jurídico (#206).
