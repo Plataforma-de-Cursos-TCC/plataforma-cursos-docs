@@ -5,8 +5,8 @@ tipo: pesquisa
 itens_template: [10]
 areas: [A, B, C, D]
 decisoes: [D5, D8, D9, D14, D20]
-fontes: [F94, F95, F96, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116, F117, F118, F119, F120, F121, F122, F123, F124, F125, F126, F127, F128, F129]
-relacionados: [design-system, telas, pesquisa-design-referencias, adr-0005, adr-0009, adr-0014, adr-0020]
+fontes: [F94, F95, F96, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116, F117, F118, F119, F120, F121, F122, F123, F124, F125, F126, F127, F128, F129, F170, F171, F172, F173, F174, F175, F176, F177, F178, F179, F180]
+relacionados: [design-system, telas, pesquisa-design-referencias, pesquisa-acessibilidade, adr-0005, adr-0009, adr-0014, adr-0020]
 status: vigente
 atualizado: 2026-12-06
 ---
@@ -14,7 +14,7 @@ atualizado: 2026-12-06
 
 Base conceitual para conferir as 8 telas da Plataforma de Cursos no Figma antes da exportação e da implementação. Complementa o [design system](../design-system.md), a [pesquisa de referências](design-referencias.md) e a [ADR-0020](../adr/0020-design-system-institucional-confiavel.md), sem contradizer nenhuma decisão vigente.
 
-Convenção: **[Fato]** indica regra, métrica ou comportamento confirmado em fonte aberta listada em [pesquisa/fontes.md](../../pesquisa/fontes.md) (`F94`–`F96`, `F100`–`F129`) ou em decisão aprovada do repositório; **[Inferência]** indica aplicação ou recomendação derivada para a Plataforma de Cursos.
+Convenção: **[Fato]** indica regra, métrica ou comportamento confirmado em fonte aberta listada em [pesquisa/fontes.md](../../pesquisa/fontes.md) (`F94`–`F96`, `F100`–`F129`, `F170`–`F180`) ou em decisão aprovada do repositório; **[Inferência]** indica aplicação ou recomendação derivada para a Plataforma de Cursos.
 
 ---
 
@@ -138,6 +138,15 @@ Convenção: **[Fato]** indica regra, métrica ou comportamento confirmado em fo
 - O critério **2.4.11 Focus Not Obscured (Minimum)** (nível AA, novo na WCAG 2.2) determina que o componente com foco de teclado **não pode ficar totalmente encoberto** por conteúdo fixo do autor — como cabeçalhos fixos, banners ou widgets flutuantes de chat (F104). [Fato]
 - Na Plataforma de Cursos, o anel de foco tem 2 px em `primary` com deslocamento de 2 px e contraste mínimo de 3:1 ([design-system.md](../design-system.md), seção 8.3). [Fato] Na revisão, garantir margem inferior e `scroll-margin` suficientes nas telas com o botão flutuante do Tutor de IA (Tela 3) e cabeçalho fixo, para que nenhum botão ou link focado fique oculto atrás do cabeçalho ou da janela do chat. [Inferência]
 
+### 4.5 Requisitos complementares consolidados da pesquisa de acessibilidade
+- **Base legal (LBI art. 63) e autoria acessível (ATAG 2.0):** a LBI (art. 63, *caput* e § 1º; art. 68, § 2º) exige acessibilidade em sítios comerciais conforme diretrizes internacionais, símbolo de acessibilidade em destaque e formatos digitais reconhecíveis por leitores de tela (F170), e a ATAG 2.0 Parte B orienta ferramentas de autoria a apoiar a criação de conteúdo acessível (F180) [Fato] — aplicação à Área B e ao cabeçalho em [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md) (seções 1 e 2) [Inferência].
+- **Legendas, transcrição e audiodescrição (SC 1.2.1–1.2.3, 1.2.5, 1.4.2):** videoaulas exigem legendas sincronizadas em WebVTT (legendas automáticas sem revisão humana não atendem à norma), transcrição textual acessível, audiodescrição quando há informação visual não narrada e player acessível com controle de volume/mudo (F171, F173, F174, F175, F176, F179) [Fato] — detalhes e lacunas de aula/autoria em [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md) (seção 3) [Inferência].
+- **Leitor de tela, semântica HTML e WAI-ARIA (SC 1.1.1, 1.3.1, 2.4.1, 2.4.2, 3.2.6, 4.1.2, 4.1.3):** modais (`role="dialog"` / `role="alertdialog"`, `aria-modal="true"`), mensagens de status sem roubar foco (`role="status"` / `aria-live`), nomes acessíveis, *skip link*, `<title>` por página e alternativa textual a conteúdo não textual seguem WCAG 2.2, WAI-ARIA 1.2 e ARIA APG (F171, F177, F178) [Fato] — aplicação a toasts, streaming do Tutor de IA, gráficos e tabelas em [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md) (seções 4 e 6) [Inferência].
+- **Movimento, temporização e `prefers-reduced-motion` (SC 2.2.1, 2.2.2):** animações automáticas com duração superior a 5 s em paralelo ao conteúdo exigem pausa/parada e limites de tempo devem ser ajustáveis (F171) [Fato]; no projeto, isso incide sobre o pulso do Tutor de IA, toasts de 5 s e `prefers-reduced-motion` ([design-system.md](../design-system.md), seção 8.8; [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md), seção 4) [Inferência].
+- **Reflow, zoom, espaçamento e contraste não textual (SC 1.4.4, 1.4.10, 1.4.11, 1.4.12):** a WCAG 2.2 AA exige reflow sem rolagem bidimensional a **320 CSS px**, zoom de texto a **200%**, suporte a espaçamento de texto e contraste >= 3:1 em componentes e gráficos (em complemento à seção 1.4) (F102, F171) [Fato] — pendências de 360 vs. 320 px e `cor/video-fg` com *scrim* em [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md) (seção 5) [Inferência].
+- **Alternativa a arraste (SC 2.5.7):** toda funcionalidade acionada por arraste exige alternativa de ponteiro único sem arraste, salvo quando essencial (F171, F172) [Fato] — aplicação ao `Modal de recorte` e à barra do player em [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md) (seções 2 e 4) [Inferência].
+- **Entrada redundante e autenticação acessível (SC 3.3.7, 3.3.8, 1.3.5):** dados já fornecidos no processo não devem exigir redigitação e a autenticação não pode impor teste cognitivo sem alternativa ou apoio a preenchimento assistido e `autocomplete` (F171, F172) [Fato] — aplicação a login e cadastro em [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md) (seções 2, 4 e 6) [Inferência].
+
 ---
 
 ## 5. Chat do Tutor de IA em contexto
@@ -171,48 +180,73 @@ Checklist verificável aplicado às 8 telas de [docs/telas.md](../telas.md), nos
 - [ ] Botão "Entrar" como única ação primária; links "Esqueci minha senha" e "Criar conta" com contraste >= 4,5:1 e alvo >= 44 px.
 - [ ] Erro de credenciais em alerta inline dentro do cartão (nunca toast); erro de formato preso ao campo respectivo.
 - [ ] Opção "Manter conectado" (ADR-0008) com checkbox >= 44 px de área clicável e anel de foco visível.
+- [ ] (`L13`) Formulário sem CAPTCHA ou desafio cognitivo bloqueante, com botão de mostrar/ocultar senha >= 44 px e sem restrição a colar senha/gerenciadores anotada no fluxo.
+- [ ] (`L07`) Cabeçalho ou rodapé exibe o símbolo de acessibilidade em destaque com link para declaração/atalhos (e *skip link* no topo anotado no Figma) (depende da seção 9, item 2, de [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md)).
+- [ ] (`L06`) Cartão de login e ações não truncam nem geram rolagem horizontal em largura estreita (meta de reflow de 320 CSS px) ou com texto ampliado (depende da seção 9, item 6, de [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md)).
 
 ### Tela 2 — Página do curso (UC003)
 - [ ] Hierarquia vertical sem abas ocultas: capa 16:9, categoria, título em Source Serif 4, metadados, nota média + total de avaliações, preço e CTA principal coerente com o estado da matrícula.
 - [ ] Bloco "O que a matrícula libera" visível (duas colunas no desktop, empilhado no telefone) sem prometer certificado com validade legal.
 - [ ] Currículo com ícones + texto de estado (concluída, em andamento, bloqueada) e etiqueta `Prévia` (aba de status no telefone).
 - [ ] Modal grande (720 px / 358 px telefone) de resumo do pagamento declara explicitamente "pagamento simulado (sem cobrança real)" com preço idêntico ao da página.
+- [ ] (`L11`) Botão `X` de fechar no modal grande de pagamento (e em eventuais Swals da tela) com área clicável/tocável >= 44 × 44 px (não 32 px).
+- [ ] (`L04`, `L06`) Capa 16:9 não carrega informação essencial apenas em texto na imagem (ou prevê `alt` nas notas do Figma), e etiquetas/abas `Prévia` em `hug` não sobrepõem nem cortam títulos de aula em 320 CSS px (depende da seção 9, item 6, de [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md)).
+- [ ] (`L07`) Cabeçalho/rodapé mantém o símbolo de acessibilidade em destaque e o ponto de ajuda na mesma ordem relativa das demais telas (depende da seção 9, item 2, de [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md)).
 
 ### Tela 3 — Aula e chat com Tutor de IA (UC001, UC009)
 - [ ] Vídeo em proporção 16:9 com controles operáveis por teclado, legenda/transcrição acessível e tela cheia horizontal no telefone (`cor/video-fg` legível nos dois temas).
 - [ ] `Chat do Tutor v2` inicia **fechado**; convite não cobre o player e recolhe para ícone após 8 s; abre em janela 360×520 (desktop/laptop/tablet), expande em 480/420 e abre em tela cheia 390×844 no telefone.
 - [ ] Respostas exibem carimbo de origem na aula (`Aula N · MM:SS`); falhas usam `Alerta info/warning/danger` dentro do chat; estado vazio traz chips de sugestão.
 - [ ] Foco de teclado nunca fica oculto atrás do botão flutuante do chat ou do cabeçalho fixo (WCAG 2.4.11).
+- [ ] (`L03`) Player exibe controle de volume/mudo, ativação de legendas (`CC`) e painel recolhível de transcrição sincronizada (com previsão de audiodescrição quando aplicável).
+- [ ] (`L05`) Nos PNGs e no Figma, a pílula fechada do chat não cobre a última linha da lista de aulas (margem inferior reservada) e a janela aberta (`360 × 520`) não encobre os controles à direita do player (`1x`, `CC`, tela cheia) nem linhas clicáveis.
+- [ ] (`L10`) Barra de controles em `cor/video-fg` possui *scrim*/gradiente escuro sob os ícones e tempo (com hex documentado) garantindo contraste >= 3:1 / 4,5:1 sobre quadros claros do vídeo.
+- [ ] (`L08`, `L12`) Campo e botão somente ícone do chat têm rótulo acessível anotado, a barra de progresso do vídeo oferece avanço sem arraste (clique direto/controles de passo) e o pulso do botão fechado do Tutor não permanece em loop infinito > 5 s.
 
 ### Tela 4 — Responder quiz (UC002)
 - [ ] Barra de progresso, enunciado numerado e alternativas em coluna única com alvo >= 44 px e navegação por setas/teclado.
 - [ ] Alternativa selecionada sinalizada por rádio preenchido + borda `primary` + fundo suave (nunca só por cor).
 - [ ] Envio com validação inline para questão não respondida e resultado claro (acertos, nota e feedback por questão) sem depender de toast.
 - [ ] No telefone, barra de ações do quiz respeita largura 390 px sem cortar rótulos.
+- [ ] (`L08`) Enunciado e alternativas aparecem claramente agrupados por questão (espelhando `<fieldset>`/`<legend>` e `radiogroup`), com quadro ou anotação de estado de foco `anel-foco` visível.
+- [ ] (`L06`, `L07`) Alternativas longas quebram linha sem truncamento nem rolagem horizontal em 320 CSS px (ou zoom 200%), e o cabeçalho/rodapé mantém o símbolo de acessibilidade em destaque (depende da seção 9, itens 2 e 6, de [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md)).
+- [ ] (`L11`) Caso haja modal Swal (confirmação de envio ou saída), o botão `X` de fechar mede >= 44 × 44 px de área clicável.
 
 ### Tela 5 — Cadastrar curso (UC006)
 - [ ] Formulário em coluna única agrupado por blocos (dados básicos, categoria/preço com prefixo `R$`, capa 16:9 com modal de recorte), espaçamento em múltiplos de 4 px.
 - [ ] "Publicar" em botão primário e "Salvar rascunho" em secundário (empilhados e centralizados no telefone).
 - [ ] Rótulos persistentes em todos os campos e validação inline abaixo do campo com erro; confirmação de salvamento/publicação em toast curto.
 - [ ] Estados de carregamento (esqueleto/botão carregando) e saída com alterações não salvas protegida por modal pequeno (Swal).
+- [ ] (`L04`, `L02`) Bloco da capa 16:9 inclui campo ou orientação para texto alternativo (`alt`), e os modais de aula derivados (UC015) preveem envio de legenda `.vtt`/revisão de transcrição e aviso sobre PDF acessível.
+- [ ] (`L12`) `Modal de recorte` da capa 16:9 oferece controles de ponteiro único/teclado sem arraste (botões de zoom `+/-` e deslocamento/enquadramento).
+- [ ] (`L11`, `L10`) Botão `X` do Swal de saída e do `Modal de recorte` mede >= 44 × 44 px, e os campos no tema escuro aplicam os tokens corrigidos (`#8F9496` placeholder e `#6B7274` borda).
 
 ### Tela 6 — Cadastrar quiz com gabarito (UC004)
 - [ ] Separação clara entre enunciado, alternativas e rádio de marcação do gabarito; confirmação textual persistente "Gabarito marcado — alternativa N".
 - [ ] Botão "+ Adicionar pergunta" (secundário) distinto de "Salvar quiz" (primário); remoção de pergunta ou alteração destrutiva protegida por Swal quando aplicável.
 - [ ] Validação inline impede salvar pergunta sem enunciado, com menos de duas alternativas ou sem gabarito marcado.
 - [ ] Modal Swal "Notas preservadas" (quando houver respostas anteriores) exibe botão "Ver quiz" e fecha por `X` ou `Esc`.
+- [ ] (`L11`) Botão `X` no Swal "Notas preservadas" e no Swal de remoção, bem como rádios de gabarito e botões de remover alternativa/pergunta, mantêm área clicável >= 44 × 44 px.
+- [ ] (`L08`) Campos repetidos de alternativas e ações por pergunta exibem rótulos claros e numerados (não só placeholder), com estado `anel-foco` previsto no Figma.
+- [ ] (`L06`, `L10`) Em largura estreita (320 CSS px), a linha de alternativa + rádio de gabarito + ação de remover não sobrepõe nem corta texto, e o tema escuro usa os tokens corrigidos (`#6B7274` / `#8F9496`) (depende da seção 9, item 6, de [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md)).
 
 ### Tela 7 — Dashboard com filtro (UC007)
 - [ ] Três cartões de KPI com valor em Source Serif 4 (32 px), variação com seta + texto (não só cor) e `Carrossel de KPI` com indicadores no telefone.
 - [ ] Filtros de período e curso sincronizados com a URL (ADR-0009) e datas formatadas em português do Brasil (nunca em inglês como "Aug 1 – Aug 30").
 - [ ] Gráfico com eixos, legenda/tooltip e alternativa textual ou tabela acessível dos dados; contraste >= 3:1 nas linhas e marcadores.
 - [ ] Estados vazio (sem dados no período), carregando (esqueleto) e erro (banner inline com tentar novamente) desenhados.
+- [ ] (`L09`) Controle visível no bloco do gráfico para alternar ou exibir a tabela alternativa de dados (ex.: "Ver dados em tabela") e variante de tooltip com contraste AA, dispensável por `Esc` e sem cobrir pontos adjacentes.
+- [ ] (`L08`, `L11`) Filtros de período e curso possuem rótulo visível (não apenas valor selecionado) e os controles/indicadores do `Carrossel de KPI` no telefone respeitam alvo >= 44 × 44 px.
+- [ ] (`L06`, `L07`) Cartões de KPI, filtros e eixos do gráfico não sofrem corte nem rolagem horizontal em 320 CSS px, e o cabeçalho/rodapé mantém o símbolo de acessibilidade em destaque (depende da seção 9, itens 2 e 6, de [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md)).
 
 ### Tela 8 — Gerenciar usuários (UC008)
 - [ ] Tabela com colunas proporcionais (e-mail sem quebra irregular), cabeçalho "Ações" explícito, busca e filtro por perfil na URL e paginação obrigatória (ADR-0009).
 - [ ] Etiquetas de perfil (`Administrador` em `ai`, `Instrutor` em `info`, `Aluno` em `neutra`) e status (`Ativo` em `success`, `Bloqueado` em `danger`) sempre em `hug` e acompanhadas de texto.
 - [ ] No telefone e tablet, linha vira cartão com aba de status no canto superior direito e botões 50/50 com alvo >= 44 px.
 - [ ] Ações "Bloquear/Desbloquear" (secundário) e "Excluir" (destrutivo) disparam modal pequeno (Swal) com verbo + objeto explícito e explicação compatível com exclusão lógica (ADR-0014), seguido de toast curto após confirmação.
+- [ ] (`L08`) Campo de busca e filtro de perfil exibem rótulo visível (ou `aria-label` anotado no handoff, nunca só placeholder) e ações repetidas por linha trazem anotação de nome acessível único por linha (ex.: "Excluir João Silva").
+- [ ] (`L11`) Botão `X` dos modais Swal de bloqueio/exclusão e controles de paginação mantêm área clicável/tocável >= 44 × 44 px.
+- [ ] (`L06`, `L07`) Nos cartões móveis de usuário, a aba de status no canto superior direito não sobrepõe nome ou e-mail em 320 CSS px (ou zoom 200%), e o cabeçalho/rodapé exibe o símbolo de acessibilidade em destaque (depende da seção 9, itens 2 e 6, de [pesquisa/acessibilidade.md](../../pesquisa/acessibilidade.md)).
 
 ---
 
@@ -221,6 +255,7 @@ Checklist verificável aplicado às 8 telas de [docs/telas.md](../telas.md), nos
 - [Design system](../design-system.md)
 - [Inventário e status das telas](../telas.md)
 - [Pesquisa — referências de design](design-referencias.md)
+- [Pesquisa — acessibilidade (LBI e WCAG 2.2 AA)](../../pesquisa/acessibilidade.md)
 - [Fontes da pesquisa](../../pesquisa/fontes.md)
 - [ADR-0005: Tutor de IA como ator sistêmico](../adr/0005-tutor-de-ia-como-ator-sistemico.md)
 - [ADR-0009: listagens na URL e paginação](../adr/0009-listagens-na-url-e-paginacao.md)
