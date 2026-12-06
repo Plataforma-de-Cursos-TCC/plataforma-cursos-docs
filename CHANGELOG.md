@@ -20,6 +20,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Adicionado
 
+- Pesquisa regulatória do Código de Defesa do Consumidor e do Decreto 7.962/2013 aplicados à matrícula, ao pagamento simulado e à página do curso, com 12 lacunas e 10 pontos para o professor ou o jurídico (#203).
 - Vídeos de evidência do protótipo (E8): quatro MP4, um por fluxo, tema Claro, na Release `evidencias-figma-g11`, gerados por `export_video` a partir da página `Vídeos` do Figma (#202).
 - `scripts/export_figma.py`: exporta os quadros da página `Protótipo` do Figma como PNG pela API REST (laptop claro e escuro versionados; desktop, tablet e telefone fora do git), com as listas `prototipos/estados-*.txt` como fonte dos nomes (#194).
 - Rodada G11 do redesenho no Figma (página única `Protótipo` com os quatro fluxos, Escuro regerado por clone do Claro, aba "Nota média" no UC010 telefone, Swal "Notas preservadas" com "Ver quiz", UC009-FB-1c em tela cheia nos quatro dispositivos, etiqueta `ai`, alertas no Chat do Tutor, página `Componentes` reempacotada sem sobreposição) e atualização da seção 8.9 do design system e da skill `figma-senior`, porque a revisão do Lucas pediu esses ajustes (#194).
