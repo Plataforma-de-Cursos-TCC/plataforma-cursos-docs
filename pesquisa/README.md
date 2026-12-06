@@ -12,6 +12,7 @@ Pesquisa vigente sobre produtos similares à Plataforma de Cursos. Na ordem de p
 - [direitos-autorais.md](direitos-autorais.md): direitos autorais e responsabilidade da plataforma (LDA, Marco Civil da Internet e Tema 987 do STF) aplicados à Plataforma de Cursos.
 - [acessibilidade.md](acessibilidade.md): base legal e normativa de acessibilidade (LBI, Lei nº 13.146/2015, e WCAG 2.2 AA, WAI-ARIA 1.2 e guias WAI) aplicada à Plataforma de Cursos.
 - [licencas.md](licencas.md): base legal da Lei do Software (Lei nº 9.609/1998) e licenças das dependências da stack aplicadas à Plataforma de Cursos.
+- [anpd-ia.md](anpd-ia.md): orientações da ANPD sobre IA generativa, ECA Digital (Lei nº 15.211/2025 e Decreto nº 12.880/2026), revisão de decisões automatizadas (LGPD, art. 20) e lacunas IA-01 a IA-12 da especificação.
 - [fontes.md](fontes.md): todas as fontes com numeração global (F01, F02, ...), sem duplicatas por URL.
 
 ## Convenções
