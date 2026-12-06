@@ -20,6 +20,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Adicionado
 
+- Pesquisa regulatória da Lei do Software (Lei nº 9.609/1998, Decreto nº 2.556/1998) e das licenças das dependências e serviços da stack, com inventário de compatibilidade com produto fechado, lacunas e pontos para o professor ou o jurídico (#207).
 - Pesquisa regulatória de acessibilidade (Lei Brasileira de Inclusão, WCAG 2.2 AA e normas correlatas) aplicada às telas, ao player e ao Tutor de IA, com lacunas e pontos para o professor ou o jurídico (#206).
 - Pesquisa regulatória de direitos autorais do conteúdo dos Instrutores (LDA, Marco Civil e Tema 987 do STF) com lacunas e pontos para o professor ou o jurídico, e a `cdc.md` passa a constar do índice de `pesquisa/README.md`, onde faltava (#205).
 - Estudo de conceitos de design, UI, UX, venda e acessibilidade (`docs/pesquisas/estudo-design-ui-ux-venda.md`, fontes F100 a F129) com lista do que conferir em cada uma das 8 telas, base da conferência final do Figma antes da implementação (#204).
