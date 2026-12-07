@@ -29,6 +29,7 @@ Fonte: [pesquisa](../../../docs/pesquisas/figma-recursos.md) e testes no arquivo
 - [prototipo.md](referencias/prototipo.md): ações, variáveis, condicionais, overlays, fluxos.
 - [exportacao.md](referencias/exportacao.md): REST, token, lotes, nomes de arquivo.
 - [receitas.md](referencias/receitas.md): scripts testados para copiar.
+- Ao fechar uma rodada de telas: skill [design-conferencia](../design-conferencia/SKILL.md) (varredura, prints e relatório, sem corrigir).
 
 ## Ladder de decisão
 1. A peça já existe como componente? Instanciar.

@@ -21,6 +21,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Adicionado
 
+- Skill `design-conferencia` (`.claude/skills/design-conferencia/`) com scripts de varredura do Figma, paridade Claro x Escuro, alvos de 44 px e checklist de prints, e o relatório da primeira rodada (`docs/conferencias/2026-12-06-design.md`, 14 achados aguardando aprovação), porque a conferência final do design era manual e deixava passar modo de dispositivo errado, alvo pequeno e espaço fora de variável (#212).
 - Pesquisa de interpretação jurídica (`pesquisa/interpretacao-juridica.md`) e ADR-0021 em status proposta, com opções e recomendação para base legal por dado, menores, agente de pequeno porte, Encarregado, carência de 30 dias e retenção de logs, porque esses pontos precisam de decisão do grupo e validação do professor antes de mexer em ROPA, RIPD e especificação (#211).
 - Pesquisa regulatória da ANPD sobre IA generativa aplicada ao Tutor de IA (transparência, avisos ao Aluno, art. 20 da LGPD, RIPD e menores sob o ECA Digital e o Decreto nº 12.880/2026), com 12 lacunas e 6 pontos para o professor ou o jurídico (#208).
 - Pesquisa regulatória da Lei do Software (Lei nº 9.609/1998, Decreto nº 2.556/1998) e das licenças das dependências e serviços da stack, com inventário de compatibilidade com produto fechado, lacunas e pontos para o professor ou o jurídico (#207).
