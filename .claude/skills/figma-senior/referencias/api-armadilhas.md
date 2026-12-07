@@ -28,7 +28,7 @@ Ordem certa para um filho com `FILL`: criar pai com `layoutMode` -> `appendChild
 - Sublayer de instância: `componentPropertyReferences` e `relativeTransform` não se gravam; altere o componente principal.
 - Filho `ABSOLUTE` de instância (aba de status, X do Swal): `x`/`constraints` não se gravam na instância. Ancorar no componente com `constraints={horizontal:'MAX'}` e `x = largura - largura do filho`; instâncias existentes só reposicionam após `resize(w+1,h); resize(w,h)`.
 - Walker que concatena propriedade `symbol`/`figma.mixed` lança `cannot convert symbol to string`: checar `typeof` antes.
-- Aba que sobressai do cartão: contêiner da lista com `clipsContent=false`, sem stroke/fill próprio, `itemSpacing >= 28` e `paddingTop >= 14`.
+- Aba que sobressai do cartão: contêiner da lista com `clipsContent=false`, sem stroke/fill próprio, `itemSpacing` 24 (`espaco/6`) e `paddingTop` 12 (`espaco/3`).
 - Variante de component set não se arruma sozinha: depois de `combineAsVariants` ou de clonar variantes, regrade em linhas (gap 24) e `resizeWithoutConstraints` no conjunto; varrer sobreposição entre variantes.
 - Ao reordenar linhas de quadros numa seção, mover junto os rótulos (`rotulo-*`, 48 px acima) e redimensionar a seção.
 - Radios que vieram de coluna têm largura FIXED: ao virar linha, `layoutSizingHorizontal='HUG'` em cada um.

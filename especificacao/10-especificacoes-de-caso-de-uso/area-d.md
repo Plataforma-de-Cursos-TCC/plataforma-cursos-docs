@@ -6,7 +6,7 @@
 - **Pré-condições:** o Aluno ter realizado login e estar matriculado no curso; a aula já ter sido transcrita e indexada.
 - **Pós-condições:** pergunta e resposta salvas no histórico de conversa do Aluno com aquele curso.
 - **Regras de negócio:** R-1 o Tutor de IA só responde com base no material do próprio curso; R-2 cada Aluno possui uma cota de 20 mensagens por hora por Aluno, em janela deslizante controlada no Redis; ao estourar o limite, o envio é bloqueado com código de status HTTP (*Hypertext Transfer Protocol*) 429 `TOO_MANY_REQUESTS` e cabeçalho `Retry-After` informando os segundos restantes até a liberação de envio, a menos que possua mensagem disponível em pacote de créditos extras (RF020, RNF022); quando utilizado crédito extra, 1 crédito é reservado antes da chamada ao serviço de IA, confirmado no sucesso da resposta e devolvido automaticamente em caso de falha ou indisponibilidade (E3, TC218); R-3 a pergunta pode opcionalmente referenciar o segundo do vídeo da aula (`videoTimestampSeconds`), permitindo contextualização temporal precisa da dúvida pedagógica: quando `videoTimestampSeconds` é informado, a busca vetorial prioriza trechos em uma janela de até 120 s ao redor do instante indicado (`±120 s`), depois os demais trechos da aula atual e, por fim, os do restante do curso; quando omitido, a busca considera os trechos da aula atual seguidos pelos do curso, sem viés temporal (TC212, TC278).
-- **Protótipo(s) de tela:** chat na lateral da reprodução do vídeo, com a resposta indicando a aula e o minuto do vídeo de origem. As telas de cada fluxo aparecem junto ao fluxo, abaixo.
+- **Protótipo(s) de tela:** chat em coluna própria ao lado do vídeo (no tablet, abaixo dele; no telefone, em tela cheia), com a resposta indicando a aula e o minuto do vídeo de origem. As telas de cada fluxo aparecem junto ao fluxo, abaixo.
 - **Fluxo básico:**
   1. O Aluno abre o chat na página da aula. (A-2)
   2. O Aluno digita a pergunta, opcionalmente informando o segundo do vídeo da aula (`videoTimestampSeconds`), e aciona “Enviar”. (E-2)
@@ -90,7 +90,7 @@
 - **Pré-condições:** o Instrutor ou o Administrador ter realizado login; existir ao menos um curso com alunos matriculados.
 - **Pós-condições:** dashboard exibe as métricas agregadas conforme o filtro aplicado.
 - **Regras de negócio:** R-1 as métricas consideram apenas o período selecionado (`startDate` e `endDate`); R-2 o Instrutor só vê dados dos próprios cursos, e o Administrador vê os de todos os cursos; R-3 as métricas são calculadas a partir dos registros de progresso de aula (RF006) e de matrícula (RF005), agregadas por dia, semana ou mês (`groupBy` com valores `day`, `week`, `month`), o que permite ver tendências de engajamento e comparar intervalos.
-- **Protótipo(s) de tela:** dashboard com gráficos de progresso e engajamento, seletor de intervalo de datas e filtro por curso. As telas de cada fluxo aparecem junto ao fluxo, abaixo.
+- **Protótipo(s) de tela:** dashboard com gráficos de progresso e engajamento, seletor de intervalo de datas, filtro por curso e controle “Ver dados em tabela”. As telas de cada fluxo aparecem junto ao fluxo, abaixo.
 - **Fluxo básico:**
   1. O Instrutor ou o Administrador acessa o dashboard. (A-2)
   2. O usuário seleciona um intervalo de datas. (E-1)
@@ -145,7 +145,7 @@
 - **Pré-condições:** o Administrador ter realizado login na plataforma.
 - **Pós-condições:** status do usuário atualizado e aplicado imediatamente (revogando ou restaurando o acesso com registro de auditoria), ou perfil de acesso do usuário alterado, válido a partir do próximo login após invalidação de sessão.
 - **Regras de negócio:** R-1 o Administrador não pode bloquear nem desbloquear a própria conta (auto-bloqueio e auto-desbloqueio proibidos); R-2 o Administrador não pode alterar o próprio perfil; R-3 os perfis possíveis são Aluno, Instrutor e Administrador; R-4 toda alteração de perfil, bloqueio e desbloqueio é registrada na trilha de auditoria (RNF016); R-5 ao trocar o perfil de um usuário, a API revoga as sessões de refresh (`RefreshSession.revokedAt`) e insere o `jti` do token atual na blocklist do Redis; o próximo acesso exige login e passa a valer o novo perfil (TC243, UC016); R-6 a rota de status (`PUT /api/v1/admin/users/{id}/status`) aceita exclusivamente os valores `active` e `blocked`; o envio de `deleted` é rejeitado com HTTP 422 `VALIDATION_FAILED`, pois a exclusão é exclusiva do UC018 (TC246).
-- **Protótipo(s) de tela:** lista de usuários com busca, filtro por perfil e ações de bloquear, desbloquear, alterar perfil e excluir. As telas de cada fluxo aparecem junto ao fluxo, abaixo.
+- **Protótipo(s) de tela:** lista paginada de usuários com busca, filtro por perfil e ações de bloquear, desbloquear, alterar perfil e excluir. As telas de cada fluxo aparecem junto ao fluxo, abaixo.
 - **Fluxo básico:**
   1. O Administrador busca um usuário por nome, e-mail ou perfil. (A-1)
   2. O Administrador seleciona a ação: bloquear, desbloquear, alterar perfil ou excluir. (A-3) (A-4) (A-5)
@@ -205,7 +205,7 @@
 - **Fluxos de exceção:**
   - **E1 – Tentativa de bloquear ou desbloquear a própria conta de Administrador**
     - E-1.1 O sistema identifica que o usuário-alvo é a própria conta do Administrador que está logado.
-    - E-1.2 O sistema impede a ação e exibe um aviso informando que não é permitido alterar o status da própria conta.
+    - E-1.2 O sistema impede a ação e exibe um diálogo, com a única ação “Entendi”, informando que não é permitido alterar o status da própria conta.
     - E-1.3 Este caso de uso retorna ao fluxo básico (passo 1).
 
     ![erro "Não é possível bloquear a própria conta"](prototipos/png/laptop/UC008/UC008-E1-1.png)
@@ -213,7 +213,7 @@
     *Figura 0 – UC008, fluxo de exceção E1: erro "Não é possível bloquear a própria conta"*
   - **E2 – Usuário-alvo já removido por outro Administrador**
     - E-2.1 O sistema identifica que o usuário-alvo não existe mais.
-    - E-2.2 O sistema informa que o usuário não foi encontrado e atualiza a lista.
+    - E-2.2 O sistema informa, em um diálogo com a única ação “Entendi”, que o usuário não foi encontrado e atualiza a lista.
     - E-2.3 Este caso de uso retorna ao fluxo básico (passo 1).
 
     ![erro "Usuário não encontrado"](prototipos/png/laptop/UC008/UC008-E2-1.png)
@@ -288,7 +288,7 @@
 - **Pré-condições:** o Administrador ter realizado login e estar na lista de usuários (UC008), agindo por iniciativa administrativa ou em atendimento a pedido de exclusão/anonimização formulado pelo próprio titular.
 - **Pós-condições:** conta marcada com exclusão lógica (`status = deleted`, `deleted_at`), acessos revogados imediatamente, histórico acadêmico preservado e ação registrada na trilha de auditoria.
 - **Regras de negócio:** R-1 a exclusão de usuário é lógica: define `status = deleted` e preenche `deleted_at`; o histórico acadêmico (`QuizAttempt`, `LessonProgress`, matrículas e pagamentos) permanece íntegro e associado ao mesmo `userId` (TC265, ADR-0014); R-2 o Administrador não pode excluir a própria conta; R-3 a confirmação da exclusão é solicitada na interface (A1); a exclusão lógica revoga imediatamente os acessos do usuário via inclusão do token atual na blocklist do Redis e revogação das sessões de refresh (`SessionService.revokeAllByUser`, Área A). O Administrador pode reativar a conta excluída durante a carência operacional de 30 dias (A2). A anonimização é um passo separado e irreversível, executado imediatamente mediante pedido do titular (dispensando a carência de 30 dias, art. 18, VI da LGPD) ou automaticamente após 30 dias de exclusão sem reativação; conta já anonimizada não pode ser reativada, sendo qualquer tentativa rejeitada com HTTP 422 `VALIDATION_FAILED` (TC268, TC269); R-4 toda exclusão, reativação e anonimização é registrada na trilha de auditoria (`USER_DELETE`, `USER_RESTORE`, `USER_ANONYMIZE`), sem armazenar dados cadastrais diretos (nome, e-mail, CPF, telefone) em `details` (RNF016); os campos `ip_address`, `user_agent`, `user_id` e `target_id` constituem dados pessoais indiretos/pseudonimizados retidos sob base legal (LGPD, art. 7º, II; Marco Civil da Internet, art. 15 (BRASIL, 2014)); R-5 ao excluir um usuário com perfil Instrutor que possui cursos publicados, o Administrador deve escolher entre despublicar os cursos (`status = archived`), preservando o acesso e os vídeos/transcrições exclusivamente para os alunos já matriculados, ou aplicar exclusão lógica em cascata nos cursos, módulos, aulas e quizzes com `deleted_at` (TC266, TC273), hipótese em que, encerrada a carência de 30 dias (e sem obrigação ativa com matriculados), os vídeos (`video_key` no R2, em coordenação com a Área B) e as transcrições/embeddings no `ai-service` são eliminados definitivamente (voz e imagem do Instrutor, LGPD).
-- **Protótipo(s) de tela:** modal de confirmação “Excluir usuário?” sobre a lista de usuários. As telas de cada fluxo aparecem junto ao fluxo, abaixo.
+- **Protótipo(s) de tela:** modal de confirmação “Excluir usuário?” sobre a lista paginada de usuários. As telas de cada fluxo aparecem junto ao fluxo, abaixo.
 - **Fluxo básico:**
   1. O sistema exibe a confirmação de exclusão com o nome do usuário. (A-1)
   2. O Administrador aciona “Excluir”.
@@ -332,7 +332,7 @@
 - **Fluxos de exceção:**
   - **E1 – Tentativa de excluir a própria conta**
     - E-1.1 O sistema identifica que o usuário-alvo é a própria conta do Administrador que está logado.
-    - E-1.2 O sistema impede a exclusão e exibe um aviso.
+    - E-1.2 O sistema impede a exclusão e exibe um diálogo com a única ação “Entendi”.
     - E-1.3 Este caso de uso é finalizado.
 
     ![erro "Não é possível excluir a própria conta"](prototipos/png/laptop/UC018/UC018-E1-1.png)
@@ -340,7 +340,7 @@
     *Figura 0 – UC018, fluxo de exceção E1: erro "Não é possível excluir a própria conta"*
   - **E2 – Usuário-alvo já removido por outro Administrador**
     - E-2.1 O sistema identifica que o usuário-alvo não existe mais.
-    - E-2.2 O sistema informa que o usuário não foi encontrado e atualiza a lista.
+    - E-2.2 O sistema informa, em um diálogo com a única ação “Entendi”, que o usuário não foi encontrado e atualiza a lista.
     - E-2.3 Este caso de uso é finalizado.
 
     ![erro "Usuário não encontrado"](prototipos/png/laptop/UC008/UC008-E2-1.png)

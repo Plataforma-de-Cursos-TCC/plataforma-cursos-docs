@@ -3,7 +3,7 @@ id: telas
 titulo: "Inventário e status das telas"
 tipo: documento-projeto
 status: vigente
-atualizado: 2026-12-04
+atualizado: 2026-12-07
 relacionados: [design-system, adr-0020]
 ---
 # Inventário e status das telas
@@ -32,6 +32,7 @@ Estados possíveis: rascunho, em revisão, aprovada, implementada. A direção v
 | Protótipo navegável (6A: cabeçalho, caminho feliz, X do Swal com BACK, pontos de partida; spike 6B de `matriculado`) e movimento nos componentes (6C) | feitos; falta generalizar 6B, overlay de toast e Swal e o marco M5 |
 | Vídeos de evidência (E8) | concluído: quatro MP4, um por fluxo, tema Claro, na [Release `evidencias-figma-g11`](https://github.com/Plataforma-de-Cursos-TCC/plataforma-cursos-docs/releases/tag/evidencias-figma-g11); a timeline de cada um fica na página `Vídeos` do Figma |
 | Exportação dos PNG para o item 10 e remoção dos HTML | concluído |
+| Achados C01 a C14 da [conferência de 06/12/2026](conferencias/2026-12-06-design.md) | corrigidos no Figma (#214); segunda rodada e pendências em [2026-12-07](conferencias/2026-12-07-design.md) |
 
 Os protótipos HTML foram removidos; os PNG do item 10 saem do Figma por `scripts/export_figma.py`.
 
