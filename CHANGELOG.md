@@ -41,6 +41,10 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 - Inventário de telas em `docs/telas.md` (#192).
 - Seções 8.7 (ícones Phosphor), 8.8 (movimento: duração, curva, `prefers-reduced-motion`, ponte para CSS e Framer Motion, vídeos de evidência) e 8.9 (biblioteca no Figma) no design system, e andamento do redesenho em `docs/telas.md`, porque o Figma ganhou animação por keyframes e a biblioteca precisa ficar espelhada no código (#194).
 
+### Corrigido
+
+- Achados C01 a C14 da conferência de design corrigidos no Figma e refletidos no design system, nas skills `figma-senior` e `design-conferencia`, no item 10 e nos PNG, porque as telas contrariavam o alvo de 44 px, a paginação da ADR-0009, a opção «manter conectado» da ADR-0008 e a escala de espaço e raio; as pendências estão no relatório da conferência (#215).
+
 ### Removido
 
 - Os 24 protótipos HTML e `scripts/render_prototypes.py`: as capturas do item 10 passam a vir do Figma, e o passo de CI que validava a lista de capturas saiu do workflow `docs` (#194).

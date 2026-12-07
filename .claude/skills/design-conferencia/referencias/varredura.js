@@ -19,6 +19,7 @@ const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const nomeModo = {};
 for (const c of cols) for (const m of c.modes) nomeModo[c.id + '|' + m.modeId] = { col: c.name, modo: m.name };
 const dispPorNome = { desktop: ['Desktop', 1440], laptop: ['Laptop', 1280], tablet: ['Tablet', 768], telefone: ['Telefone', 390] };
+const larguraPaisagem = { telefone: 844, tablet: 1024 }; // vídeo em tela cheia deitado: nome termina em "paisagem"
 
 const saida = [];
 for (const SECTION_ID of SECTION_IDS) {
@@ -51,8 +52,9 @@ for (const SECTION_ID of SECTION_IDS) {
     // 2. Largura e modos
     const chave = Object.keys(dispPorNome).find(k => F.name.toLowerCase().includes(k));
     if (!chave) push('dispositivo_sem_nome', F.name);
-    else if (R(F.width) !== dispPorNome[chave][1]) push('largura_errada', F.name + ' = ' + R(F.width));
-    const modos = Object.entries(F.resolvedVariableModes || {}).map(([c, m]) => nomeModo[c + '|' + m]).filter(Boolean);
+    else if (R(F.width) !== (/paisagem$/.test(F.name) ? larguraPaisagem[chave] : dispPorNome[chave][1])) push('largura_errada', F.name + ' = ' + R(F.width));
+    // quadro sem variável da coleção não a lista em resolvedVariableModes: o modo fixado vem de explicitVariableModes
+    const modos = Object.entries({ ...F.explicitVariableModes, ...F.resolvedVariableModes }).map(([c, m]) => nomeModo[c + '|' + m]).filter(Boolean);
     const tema = modos.find(m => m.col === 'Tema')?.modo, disp = modos.find(m => m.col === 'Dispositivo')?.modo;
     if (tema !== temaEsperado) push('modo_tema', F.name + ' = ' + tema);
     if (chave && disp !== dispPorNome[chave][0]) push('modo_dispositivo', F.name + ' = ' + disp);

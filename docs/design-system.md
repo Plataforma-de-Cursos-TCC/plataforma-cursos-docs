@@ -3,7 +3,7 @@ id: design-system
 titulo: "Design system"
 tipo: documento-projeto
 status: vigente (tokens fechados pela ADR-0020; valores do protótipo ainda a migrar para variáveis do Figma)
-atualizado: 2026-12-02
+atualizado: 2026-12-07
 ---
 # Design system
 
@@ -158,12 +158,13 @@ Tela 3. Cabeçalho com avatar de sparkle, "Tutor de IA" e "Online agora". Pergun
 Estados do componente `Chat do Tutor v2` (decisão do G10, substitui o painel lateral, o cartão embutido e o chat à esquerda):
 - **fechado**: botão pílula "Tutor de IA" com sparkle, canto inferior direito; é o estado ao abrir a aula.
 - **convite**: depois de um tempo estudando, balão "Precisa de ajuda com esta aula? Pergunte ao Tutor de IA." e botão circular com sparkle.
-- **aberto**: janela 360x520 no canto inferior direito, com expandir e X (desktop, laptop e tablet).
-- **expandido**: painel lateral direito sobreposto à tela (480 no desktop e no laptop, 420 no tablet).
+- No tablet, o botão e o convite ficam no fluxo, abaixo do player (#214).
+- **aberto**: janela com expandir e X; no desktop e no laptop ocupa uma coluna própria ao lado do vídeo, e no tablet fica no fluxo, logo abaixo do player. Não cobre o player nem a lista de aulas (#214).
+- **expandido**: no desktop e no laptop, coluna própria de 480 px; no tablet, no fluxo abaixo do player.
 - **telefone**: abre direto como chat em tela cheia (390x844); não há modo janela.
 ### Quiz
 Telas 4 (responder) e 6 (cadastrar).
-- Resposta: cartão com título em serifa, barra de progresso fina em `primary`, enunciado numerado, opções como linhas de contorno com botão de rádio; a marcada ganha contorno `primary` e fundo levemente esverdeado; "Enviar respostas" em largura total.
+- Resposta: todas as questões na mesma página; cartão com título em serifa, indicador "X de N respondidas" com barra de progresso fina em `primary`, enunciado numerado, opções como linhas de contorno com botão de rádio; a marcada ganha contorno `primary` e fundo levemente esverdeado; "Enviar respostas" em largura total.
 - Cadastro: campo "Título do quiz", bloco por pergunta com enunciado e alternativas, rádio para marcar o gabarito, aviso em verde "Gabarito marcado — alternativa 1", botões "+ Adicionar pergunta" e "Salvar quiz".
 
 ### Tabela
@@ -239,11 +240,11 @@ Valem por cima de qualquer `proposta` das seções anteriores. Pares calculados 
 - **Foco:** anel de 2 px em `primary`, deslocamento de 2 px, contraste mínimo de 3:1 com o fundo.
 - **Desabilitado:** 50% de opacidade e cursor bloqueado; nunca o único sinal de estado.
 - **Erro de campo:** contorno `danger` e mensagem em texto abaixo do campo, ligada por `aria-describedby` e `aria-invalid`.
-- **Alvo de toque:** 44 por 44 px no mínimo.
+- **Alvo de toque:** 44 por 44 px no mínimo (`alvo-minimo`). Vale para os botões de fechar de Modal, Alerta, Banner e Toast: a área clicável é de 44 por 44 e o ícone pode ser menor.
 
 ### 8.4 Escala para implementação
 
-Corpo 16 px, rótulo 14 px, título de seção 20 px, título de página 28 px, KPI 32 px, altura de linha 1,5. Raio de 8 px em campos e botões, 12 px em cartões, pílula em etiquetas. Fontes via `next/font`. Os tamanhos de 9 a 13 px do protótipo ficam como estimativa de imagem reduzida e não entram no código.
+Corpo 16 px, rótulo 14 px, título de seção 20 px, título de página 28 px, KPI 32 px, altura de linha 1,5. Raio de 8 px em campos e botões, 12 px em cartões, pílula em etiquetas. Espaço e raio usam só a escala da coleção `Espaço e forma` do Figma (espaços 4, 8, 12, 16, 24, 32 e 48; raios 8, 12 e 999), sem valor fora dela; a lista com aba de status usa vão de 24 e recuo superior de 12. Fontes via `next/font`. Os tamanhos de 9 a 13 px do protótipo ficam como estimativa de imagem reduzida e não entram no código.
 
 ### 8.5 Feedback
 
@@ -258,6 +259,8 @@ Corpo 16 px, rótulo 14 px, título de seção 20 px, título de página 28 px, 
 Cada um existe em `info`, `success`, `warning` e `danger` e leva ícone e texto além da cor. Nunca há rotação nem espelhamento de modal.
 
 Telefone: linhas de tabela viram cartão (raio 12), com o status numa aba encaixada no canto superior direito (fundo da página, curva côncava) e botões 50/50 (um botão só ocupa 100%); o chip Prévia da linha de aula usa a mesma aba, e o cartão de usuário a usa também em tablet. Botões de ação de formulário (Publicar, Salvar rascunho) ficam empilhados e centralizados. Botões de avanço ficam à direita; o vídeo da aula é sempre 16:9, com tela cheia horizontal no telefone.
+
+Quadro em paisagem: só o vídeo em tela cheia no telefone (844x390) e no tablet (1024x768), com o sufixo `paisagem` no nome (`UC009-FB-1c / telefone paisagem`) e o modo `Dispositivo` fixado. É a única exceção às larguras 1440, 1280, 768 e 390.
 
 ### 8.6 Fonte das telas
 

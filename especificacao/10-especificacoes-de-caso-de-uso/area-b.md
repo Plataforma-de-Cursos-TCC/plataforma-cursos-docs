@@ -80,12 +80,12 @@
     *Figura 0 – UC004, fluxo de exceção E3: acesso negado: curso de outro Instrutor*
   - **E4 – Módulo inexistente ou sem permissão de edição**
     - E-4.1 O sistema identifica que o módulo informado não existe ou foi removido.
-    - E-4.2 O sistema informa o erro e não cadastra o quiz.
+    - E-4.2 O sistema informa o erro em um diálogo com a ação “Voltar ao curso” e não cadastra o quiz.
     - E-4.3 Este caso de uso é finalizado.
 
-    ![erro "Módulo não encontrado" no formulário de quiz](prototipos/png/laptop/UC004/UC004-E4-1.png)
+    ![diálogo "Módulo não encontrado" sobre o formulário de quiz](prototipos/png/laptop/UC004/UC004-E4-1.png)
 
-    *Figura 0 – UC004, fluxo de exceção E4: erro "Módulo não encontrado" no formulário de quiz*
+    *Figura 0 – UC004, fluxo de exceção E4: diálogo "Módulo não encontrado" sobre o formulário de quiz*
 
 ## 7. UC006 – Cadastrar Curso
 
@@ -95,7 +95,7 @@
 - **Pré-condições:** o Instrutor ter realizado login na plataforma.
 - **Pós-condições:** curso criado ou atualizado disponível no catálogo do Instrutor, com status rascunho, publicado ou arquivado.
 - **Regras de negócio:** R-1 o curso é criado com status rascunho por padrão; R-2 a exclusão é bloqueada se houver alunos matriculados (nesse caso, o Instrutor só pode despublicar o curso, pelo arquivamento do A4); R-3 o curso arquivado sai do catálogo, mas os alunos já matriculados mantêm o acesso às aulas.
-- **Protótipo(s) de tela:** formulário de cadastro de curso com título, descrição, preço e categoria. As telas de cada fluxo aparecem junto ao fluxo, abaixo.
+- **Protótipo(s) de tela:** formulário de cadastro de curso com título, descrição, preço, categoria e capa com campo de texto alternativo. As telas de cada fluxo aparecem junto ao fluxo, abaixo.
 - **Fluxo básico:**
   1. O Instrutor acessa “Meus cursos”. (A-2)
   2. O Instrutor aciona “Novo curso”.

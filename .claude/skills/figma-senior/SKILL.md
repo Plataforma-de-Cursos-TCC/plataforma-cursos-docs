@@ -14,7 +14,7 @@ Fonte: [pesquisa](../../../docs/pesquisas/figma-recursos.md) e testes no arquivo
 
 ## Regras duras do projeto
 - Tema por variável com modos Claro e Escuro; dispositivo por outra coleção (Desktop 1440, Laptop 1280, Tablet 768, Telefone 390). Nunca cor solta: toda cor, espaço e raio ligado a variável.
-- Nome de quadro de tela: `UCxxx-FB-1 / laptop` (mesmo nome do PNG do item 10), com o tema na seção (`Claro`, `Escuro`). O escuro é uma seção de quadros com modo Escuro explícito, porque a exportação REST não escolhe modo.
+- Nome de quadro de tela: `UCxxx-FB-1 / laptop` (mesmo nome do PNG do item 10), com o tema na seção (`Claro`, `Escuro`). O escuro é uma seção de quadros com modo Escuro explícito, porque a exportação REST não escolhe modo. Única exceção: vídeo em tela cheia deitado, `UC009-FB-1c / telefone paisagem` (844x390) e `/ tablet paisagem` (1024x768), com o modo `Dispositivo` fixado.
 - Só quem constrói a biblioteca edita as páginas `Fundamentos` e `Componentes`; workers de tela só instanciam.
 - Estado nunca só por cor; alvo mínimo de 44 px; texto com contraste de 4,5:1 (3:1 para componente e texto grande).
 - Fontes: Inter e Source Serif 4; conferir o nome do estilo com `listAvailableFontsAsync()` (Inter usa `Semi Bold` com espaço; Source Serif 4 usa `SemiBold`, `ExtraBold`, `ExtraLight` sem espaço).

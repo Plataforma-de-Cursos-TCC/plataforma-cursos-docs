@@ -23,8 +23,8 @@ for (const [c, e] of PARES) {
   }
   // Na linha de um cenário, os dispositivos vão de desktop a telefone, da esquerda para a direita.
   const porCen = {};
-  for (const [k, a] of mc) { const [cen, d] = k.split(' / '); (porCen[cen] ??= []).push({ d: disp.findIndex(x => d?.includes(x)), x: a.x, y: a.y }); }
-  for (const [cen, l] of Object.entries(porCen)) { const s = [...l].sort((p, q) => p.x - q.x); if (s.some((v, i) => i && v.d < s[i - 1].d)) so.ordemDisp.push(cen); }
+  for (const [k, a] of mc) { const [cen, d] = k.split(' / '); (porCen[cen] ??= []).push({ d: disp.findIndex(x => d?.includes(x)), x: a.x, y: a.y, paisagem: /paisagem$/.test(k) }); }
+  for (const [cen, l] of Object.entries(porCen)) { const s = l.filter(v => !v.paisagem).sort((p, q) => p.x - q.x); if (s.some((v, i) => i && v.d < s[i - 1].d)) so.ordemDisp.push(cen); }
   // Ordem das linhas (de cima para baixo): conferir FB, A, E por caso de uso.
   so.linhas = Object.entries(porCen).map(([cen, l]) => ({ cen, y: Math.min(...l.map(v => v.y)) })).sort((a, b) => a.y - b.y).map(v => v.cen).join(' | ');
   // Espaço solto agrupado por camada (só Claro: o Escuro é clone).

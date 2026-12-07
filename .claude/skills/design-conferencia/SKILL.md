@@ -23,8 +23,8 @@ Somente leitura. Nenhum `use_figma` que escreve. Todo achado vai para o relatór
 | Chave | Regra | Origem |
 |---|---|---|
 | `sobreposicao`, `nome_repetido` | quadros da seção não se cruzam; nome único | armadilhas da figma-senior |
-| `largura_errada`, `dispositivo_sem_nome` | largura bate com o nome (`desktop` 1440, `laptop` 1280, `tablet` 768, `telefone` 390) | regra de quadro de tela |
-| `modo_tema`, `modo_dispositivo` | modo da coleção `Tema` bate com a seção; `Dispositivo` com o nome | regras duras da figma-senior |
+| `largura_errada`, `dispositivo_sem_nome` | largura bate com o nome (`desktop` 1440, `laptop` 1280, `tablet` 768, `telefone` 390); nome terminado em `paisagem` aceita 844 (telefone) ou 1024 (tablet) | regra de quadro de tela |
+| `modo_tema`, `modo_dispositivo` | modo da coleção `Tema` bate com a seção; `Dispositivo` com o nome, também em `paisagem` (lê o modo fixado quando o quadro não usa variável da coleção) | regras duras da figma-senior |
 | `fora_do_quadro` | nada visível sai do quadro (exceto `anel-foco`) | largura de telefone |
 | `swal_cortado` | instância de `Modal*` inteira dentro do quadro e dos ancestrais que cortam | Swal sem corte |
 | `etiqueta_fill` | `Etiqueta` nunca em `FILL` | armadilhas |
