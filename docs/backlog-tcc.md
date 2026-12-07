@@ -3,7 +3,7 @@ id: backlog-tcc
 titulo: "Backlog de Evolução para o TCC — Plataforma de Cursos"
 tipo: documento-projeto
 status: rascunho
-atualizado: 2026-11-25
+atualizado: 2026-12-07
 relacionados: [prd, sdd, tdd, pesquisa-lgpd]
 ---
 # Backlog de Evolução para o TCC — Plataforma de Cursos
@@ -56,6 +56,15 @@ relacionados: [prd, sdd, tdd, pesquisa-lgpd]
   - Upload de 1 aula em vídeo pelo Instrutor -> transcrição e indexação assíncrona via RabbitMQ -> reprodução por URL assinada pelo Aluno -> 1 interação completa com o Tutor de IA em streaming SSE citando aula e timestamp;
   - Evidência gravada (vídeo curto ou roteiro reproduzível) e checklist de latência e estabilidade.
 - **Entregável no TCC:** data-marco definida no cronograma do TCC 1/TCC 2, checklist de prontidão e ata de feedback do orientador.
+
+## 6. Pesquisa jurídica adiada
+
+Duas issues da pesquisa jurídica do TCC (#176 a #183) ficaram para depois, decisão do grupo em 07/12/2026, porque dependem de algo que ainda não existe. As duas continuam abertas.
+
+| Issue | Tema | Por que espera | Quando retomar |
+|---|---|---|---|
+| #181 | Termos reais dos provedores (Vercel, Railway, Cloudflare R2, LLM, STT, e-mail): operador, retenção, uso para treino, região, transferência internacional, DPA | os termos só valem na versão vigente no momento da contratação, e os provedores de LLM e STT ainda não foram escolhidos | ao escolher os provedores para a demonstração antecipada (seção 5), antes de enviar dado real |
+| #182 | Verificação na implementação: criptografia de CPF, máscara de PII antes do LLM, retenção e expurgo (ADR-0014, ADR-0016), backup, plano de incidente | não há código para conferir; cada item vira teste ou checklist de PR | quando o core e o `ai-service` tiverem os primeiros módulos com dado pessoal |
 
 ---
 
