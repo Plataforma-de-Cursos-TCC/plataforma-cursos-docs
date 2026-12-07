@@ -96,12 +96,16 @@
   2. O usuário seleciona um intervalo de datas. (E-1)
   3. O usuário opcionalmente filtra por curso (`courseId`). (A-1)
   4. O sistema agrega o progresso e o engajamento do período selecionado. (E-2)
-  5. O sistema exibe os gráficos atualizados no dashboard.
+  5. O sistema exibe os gráficos atualizados no dashboard. Pelo controle “Ver dados em tabela”, o usuário pode trocar o gráfico por uma tabela com os mesmos dados do período e do filtro (colunas Data e Progresso %); o controle passa a se chamar “Ver gráfico” e volta ao gráfico.
   6. Este caso de uso é finalizado.
 
   ![dashboard do Instrutor com todos os cursos](prototipos/png/laptop/UC007/UC007-FB-1.png)
 
   *Figura 0 – UC007, fluxo básico: dashboard do Instrutor com todos os cursos*
+
+  ![dados de progresso do período em tabela](prototipos/png/laptop/UC007/UC007-FB-1b.png)
+
+  *Figura 0 – UC007, fluxo básico: dados de progresso do período em tabela*
 - **Fluxos alternativos:**
   - **A1 – O Instrutor ou o Administrador filtra por um curso específico**
     - A-1.1 O Instrutor seleciona um dos seus cursos no filtro (`courseId`); o Administrador seleciona qualquer curso da plataforma.

@@ -26,6 +26,7 @@ meu-perfil.html senha-alterada UC017-FB-2 | perfil com aviso "Senha alterada"
 meu-perfil.html senha-atual-incorreta UC017-E1-1 | erro "Senha atual incorreta"
 meu-perfil.html senha-fora-da-politica UC017-E2-1 | erro de nova senha fora da política
 dashboard.html padrao UC007-FB-1 | dashboard do Aluno com todos os cursos
+dashboard.html tabela UC007-FB-1b | dados de progresso do período em tabela
 dashboard.html curso-selecionado UC007-A1-1 | dashboard filtrado pelo curso "Fundamentos de Pesquisa"
 dashboard.html admin UC007-A2-1 | dashboard do Administrador com todos os cursos
 dashboard.html intervalo-invalido UC007-E1-1 | erro "Data final anterior à data inicial"

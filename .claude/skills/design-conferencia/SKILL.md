@@ -27,6 +27,7 @@ Somente leitura. Nenhum `use_figma` que escreve. Todo achado vai para o relatór
 | `modo_tema`, `modo_dispositivo` | modo da coleção `Tema` bate com a seção; `Dispositivo` com o nome, também em `paisagem` (lê o modo fixado quando o quadro não usa variável da coleção) | regras duras da figma-senior |
 | `fora_do_quadro` | nada visível sai do quadro (exceto `anel-foco`) | largura de telefone |
 | `swal_cortado` | instância de `Modal*` inteira dentro do quadro e dos ancestrais que cortam | Swal sem corte |
+| `cabecalho_desalinhado` | último item do `Cabeçalho` fica na borda direita do quadro, com o recuo do componente (menu e avatar não colam na marca) | override de alinhamento na instância (#216) |
 | `etiqueta_fill` | `Etiqueta` nunca em `FILL` | armadilhas |
 | `player_fora_16_9`, `player_sem_area` | `area-video` do `Player de aula` em 16:9 (exceto `tela-cheia`) | Player 16:9 |
 | `texto_cortado`, `texto_estoura_caixa`, `texto_colapsado`, `texto_reticencias` | texto não cortado por ancestral, não maior que a caixa fixa, não com largura < 2, sem reticências | texto cortado |
