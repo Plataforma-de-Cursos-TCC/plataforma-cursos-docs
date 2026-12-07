@@ -43,6 +43,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Corrigido
 
+- Pendências P01 a P04 da conferência de design: o dashboard ganha a visão em tabela (UC007 no item 10, design system, Figma e PNG), o gráfico largo deixa de cortar o botão, o título do recorte e o indicador do quiz viram propriedades de texto e a janela do Tutor de IA fecha os cantos, porque o botão “Ver dados em tabela” não tinha comportamento definido e os componentes exigiam ajuste manual nas instâncias; o cabeçalho do dashboard no desktop volta a alinhar o menu à direita e a varredura passa a acusar esse desalinhamento (#217).
 - Achados C01 a C14 da conferência de design corrigidos no Figma e refletidos no design system, nas skills `figma-senior` e `design-conferencia`, no item 10 e nos PNG, porque as telas contrariavam o alvo de 44 px, a paginação da ADR-0009, a opção «manter conectado» da ADR-0008 e a escala de espaço e raio; as pendências estão no relatório da conferência (#215).
 
 ### Removido

@@ -173,7 +173,8 @@ A coluna Perfil mostra um dos perfis do glossário; o ator "Administrador" não 
 
 ### Filtro de período, KPI e gráfico
 Tela 7. Duas seleções no canto superior direito do cabeçalho: período ("Últimos 30 dias") e curso ("Todos os cursos"). Três cartões de KPI: rótulo, valor em serifa, variação em `success` com seta nos dois primeiros ("↑ 12% no período", "↑ 5 pts") e, no terceiro, "estável" em `text-muted`, sem seta. Gráfico de linha de `primary` com área preenchida e ponto final, título "Progresso ao longo do período" e intervalo "Aug 1 – Aug 30". O intervalo está em inglês, divergindo do restante da interface em português. <!-- proposta: formatar datas em pt-BR ("1 a 30 de ago.") -->
-O gráfico não mostra eixos nem valores; só a forma da curva. <!-- proposta: rótulos de eixo, tooltip e tabela alternativa dos dados para leitor de tela -->
+O gráfico não mostra eixos nem valores; só a forma da curva. <!-- proposta: rótulos de eixo e tooltip -->
+Alternativa em tabela (UC007): o botão "Ver dados em tabela" troca o gráfico por uma tabela com os mesmos dados do período e do filtro, com cabeçalho e as colunas Data e Progresso %; o botão passa a ser "Ver gráfico" e desfaz a troca. A tabela mantém título e intervalo e cabe na largura do telefone, sem rolagem horizontal. No Figma é a variante `Visão=tabela` do `Gráfico de linha`.
 
 ## 5. Acessibilidade
 
@@ -185,7 +186,7 @@ Meta: WCAG 2.1 nível AA. O protótipo cobre pouco desta seção; o que é medid
 - **Teclado**: <!-- proposta: ordem de tabulação segue a ordem visual; opções do quiz navegáveis por setas; Esc fecha seleções abertas; envio no chat com Enter -->
 - **Rótulos**: os formulários do protótipo já têm rótulo visível acima de cada campo, exceto a busca e o campo do chat, que usam só texto de exemplo. <!-- proposta: `aria-label` nesses dois campos; nunca usar placeholder como único rótulo -->
 - **Aulas**: <!-- proposta: legenda em todo vídeo e transcrição em texto, como requisito de publicação da aula -->
-- **Gráfico e tabela**: <!-- proposta: alternativa textual do gráfico do dashboard; `scope` nos cabeçalhos da tabela -->
+- **Gráfico e tabela**: o gráfico do dashboard tem alternativa em tabela ("Ver dados em tabela", seção 4). <!-- proposta: `scope` nos cabeçalhos da tabela -->
 - **Alvos de toque**: <!-- proposta: mínimo de 44 por 44 px em dispositivo móvel -->
 - **Mensagens do Tutor de IA**: <!-- proposta: região `aria-live="polite"` para a resposta nova -->
 
@@ -338,6 +339,7 @@ Componentes consolidados na página `Componentes`, em quatro grupos (base, conte
 - `Etiqueta` ganhou `Tipo=ai` (variáveis `cor/ai` e `cor/ai-bg`): usada no perfil Administrador; Aluno é `neutra` e Instrutor `info`.
 - `Player de aula` em `tela-cheia`: controles em `cor/video-fg` (claro nos dois temas, nova variável), `area-video` sem proporção travada e 16:9 nos demais estados; o quadro UC009-FB-1c não tem cabeçalho.
 - `Modal` tem as propriedades de texto `Título (telefone)` e `Texto (telefone)`, ligadas só às variantes `Tamanho=telefone`; nos cartões (`Linha de usuário`, `Linha de gestão`) a `Aba de status` e as etiquetas dela são instâncias expostas, então o texto do chip aparece como `Rótulo` na instância.
+- `Gráfico de linha` tem os eixos `Tamanho` (largo, compacto) e `Visão` (gráfico, tabela); no `largo` o cabeçalho quebra linha quando título, intervalo e botão não cabem. O título do `Modal de recorte` (todas as variantes, inclusive a de telefone) é a propriedade de texto `Título`; o `Progresso do quiz` tem uma única propriedade de texto, `Indicador` ("X de N respondidas"); a barra de envio do `Chat do Tutor v2` arredonda os cantos inferiores com `raio/cartao`.
 - O Swal "Notas preservadas" (UC004-A1-1) tem botão "Ver quiz", que leva ao quiz (`NAVIGATE`, `DISSOLVE` 0,2 s).
 
 ## Pendências para o grupo

@@ -76,12 +76,17 @@ for (const SECTION_ID of SECTION_IDS) {
     };
     walk(F);
 
-    // 4. Componentes com regra própria (Swal, Etiqueta, Player); todas as instâncias custam ~1 s por 3.600
+    // 4. Componentes com regra própria (Swal, Etiqueta, Player, Cabeçalho); todas as instâncias custam ~1 s por 3.600
     for (const inst of F.findAllWithCriteria({ types: ['INSTANCE'] })) {
       const mc = await inst.getMainComponentAsync(); if (!mc) continue;
       const set = mc.parent?.type === 'COMPONENT_SET' ? mc.parent.name : mc.name;
       const rb = inst.absoluteRenderBounds; if (!rb) continue;
       if (set.startsWith('Modal')) { const c = clipDe(inst, F); if (fora(rb, fb) || (c && fora(rb, c))) push('swal_cortado', F.name + ' > ' + inst.name); }
+      if (set === 'Cabeçalho') { // último filho em fluxo encostado na borda direita do quadro, com o recuo do componente
+        const direita = Math.max(...inst.children.filter(c => c.visible && c.layoutPositioning !== 'ABSOLUTE').map(c => c.absoluteBoundingBox.x + c.absoluteBoundingBox.width));
+        const margem = R(fb.x + fb.width - direita);
+        if (margem > mc.paddingRight + 4) push('cabecalho_desalinhado', F.name + ` margem direita=${margem} (${inst.primaryAxisAlignItems})`);
+      }
       if (set === 'Etiqueta' && inst.layoutSizingHorizontal === 'FILL') push('etiqueta_fill', F.name + ' > ' + (inst.parent?.name ?? '?'));
       if (set === 'Player de aula') {
         const v = inst.children.find(c => c.name === 'area-video');
