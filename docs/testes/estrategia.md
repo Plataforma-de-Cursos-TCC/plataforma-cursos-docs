@@ -2,8 +2,8 @@
 id: testes-estrategia
 titulo: "Estratégia de testes"
 tipo: documento-projeto
-status: rascunho
-atualizado: 2026-10-08
+status: vigente
+atualizado: 2026-12-07
 ---
 # Estratégia de testes
 

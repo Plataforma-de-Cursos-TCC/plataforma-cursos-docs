@@ -12,9 +12,9 @@ Pipeline planejado para o futuro repositório de código. Este documento não cr
 
 | Job | Conteúdo |
 | --- | --- |
-| `lint` | `vendor/bin/pint --test` e `npx eslint .` |
-| `test` | `php artisan test --coverage --min=75` (Pest, com PCOV) e `npx vitest run` |
-| `build` | `npm run build` do Next.js e `php artisan optimize` |
+| `lint` | `vendor/bin/pint --test` e `yarn eslint .` |
+| `test` | `php artisan test --coverage --min=75` (Pest, com PCOV) e `yarn vitest run` |
+| `build` | `yarn build` do Next.js e `php artisan optimize` |
 | `conventions` | Mesmo job do repositório de docs: título do PR via `amannn/action-semantic-pull-request@v5` e mensagens de commit por regex |
 
 ## Gatilho e serviços
@@ -27,7 +27,7 @@ Pipeline planejado para o futuro repositório de código. Este documento não cr
 
 - Actions fixadas por SHA de commit, com o tag em comentário.
 - `setup-php` com `php-version: "8.3"` e extensão `pcov`.
-- `setup-node` na versão LTS que o Next.js suportar.
+- `setup-node` na versão LTS que o Next.js suportar, sem `cache`: nenhum lockfile é versionado, e a instalação usa `yarn install`.
 
 ## Pendências
 

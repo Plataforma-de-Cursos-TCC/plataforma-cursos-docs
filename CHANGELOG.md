@@ -15,6 +15,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Alterado
 
+- `docs/telas.md` marca as telas como aprovadas, a estratégia de testes passa a vigente e `docs/ci-repo-codigo.md` usa `yarn`, porque o redesenho terminou e a implementação vai começar (#219).
 - Backlog do TCC ganha a seção 6 com o adiamento das issues #181 (termos dos provedores) e #182 (verificação na implementação), porque as duas dependem de provedor escolhido e de código que ainda não existem (#213).
 - Pesquisa de acessibilidade e estudo de design cruzados: o estudo ganha a seção 4.5 e itens de acessibilidade por tela ligados às lacunas L02 a L13; a pesquisa ganha a tabela de cruzamento, a lacuna L11 passa a exigir 44 px pela ADR-0020 e duas dúvidas novas para o grupo (reflow em 320 px e pulso do Tutor de IA), porque a pesquisa do #178 foi feita sem o estudo (#210).
 - Linha 43 (M5) de `docs/pendencias-g8.md` volta a fazer parte da tabela, que estava quebrada por uma linha em branco (#200).
