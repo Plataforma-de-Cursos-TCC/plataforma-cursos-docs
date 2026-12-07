@@ -43,7 +43,7 @@ Registro do caminho do documento de especificação da Plataforma de Cursos até
 
 ### Corrigido
 
-- Achados C01 a C14 da conferência de design corrigidos no Figma e refletidos no design system, nas skills `figma-senior` e `design-conferencia`, no item 10 e nos PNG, porque as telas contrariavam o alvo de 44 px, a paginação da ADR-0009, a opção «manter conectado» da ADR-0008 e a escala de espaço e raio; as pendências estão no relatório da conferência (#000).
+- Achados C01 a C14 da conferência de design corrigidos no Figma e refletidos no design system, nas skills `figma-senior` e `design-conferencia`, no item 10 e nos PNG, porque as telas contrariavam o alvo de 44 px, a paginação da ADR-0009, a opção «manter conectado» da ADR-0008 e a escala de espaço e raio; as pendências estão no relatório da conferência (#215).
 
 ### Removido
 
